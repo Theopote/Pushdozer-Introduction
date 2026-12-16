@@ -1,6 +1,6 @@
 # Pushdozer
 
-Pushdozer 模组使用文档（适用于 v1.1.2+）。涵盖安装入门、侧边栏配置界面、10 种工作模式、笔刷与标高、状态栏 HUD 与快捷滚轮、实战教程、多人服务器配置、参数参考与常见问题等主题。
+Pushdozer 模组使用文档（适用于 v1.2.0+）。涵盖安装入门、侧边栏配置界面、10 种工作模式、笔刷与标高、状态栏 HUD 与快捷滚轮、实战教程、多人服务器配置、参数参考与常见问题等主题。
 
 在线文档：[https://theopote.github.io/Pushdozer-Introduction](https://theopote.github.io/Pushdozer-Introduction)
 
@@ -18,7 +18,7 @@ Pushdozer 模组使用文档（适用于 v1.1.2+）。涵盖安装入门、侧�
 | **Modrinth** | 官方推荐下载入口，提供稳定发布版 |
 | **GitHub Releases**（Pushdozer_Mod） | 模组源码仓库的发布页 |
 
-文档版本与模组 `gradle.properties` / `fabric.mod.json` 中的版本号对齐（当前 **v1.1.2**，Minecraft 1.21.10，Fabric Loader ≥ 0.19.5）。
+文档版本与模组 `gradle.properties` / `fabric.mod.json` 中的版本号对齐（当前 **v1.2.0**，Minecraft 1.21.10，Fabric Loader ≥ 0.19.5）。
 
 ## 文档许可
 

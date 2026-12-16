@@ -1,12 +1,12 @@
 # Changelog
 
-This documentation corresponds to Pushdozer mod version **v1.1.2** (Minecraft 1.21.10, Fabric Loader ≥ 0.19.5), aligned with the latest source features and sidebar UI.
+This documentation corresponds to Pushdozer mod version **v1.2.0** (Minecraft 1.21.10, Fabric Loader ≥ 0.19.5).
 
 Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdozer_Mod/blob/main/CHANGELOG.md).
 
 ---
 
-## v1.1.2 (including latest source features)
+## v1.2.0 (2026-12-16)
 
 ### Added & Reworked
 
@@ -20,9 +20,17 @@ Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdoz
 
 ### Changed
 
+- Target environment: Minecraft 1.21.10, Fabric Loader ≥ 0.19.5, optional ModMenu ≥ 16.0.1
+
+---
+
+## v1.1.2 (2026-10-10)
+
+### Changed
+
 - Smooth controls: raise/lower variants show separate slider labels (Raise Strength / Lower Strength)
 - Surface convert toggle label clarified (Allow artificial surfaces)
-- Target environment: Minecraft 1.21.10, Fabric Loader ≥ 0.19.5, optional ModMenu ≥ 16.0.1
+- Release and documentation updated to 1.1.2
 
 ---
 
@@ -68,7 +76,8 @@ Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdoz
 
 | Doc Version | Mod Version | Notes |
 |-------------|-------------|-------|
-| v1.1.2 | Pushdozer 1.1.2 | Current docs; 10 work modes, left-docked sidebar UI, HUD/scroll/stroke merging, `pushdozer_server.json` |
+| v1.2.0 | Pushdozer 1.2.0 | Current docs; 10 work modes, left-docked sidebar UI, HUD/scroll/stroke merging, `pushdozer_server.json` |
+| v1.1.2 | Pushdozer 1.1.2 | Dynamic smooth slider labels, surface convert wording |
 | v1.1.1 | Pushdozer 1.1.1 | 8 UI modes, 4 smooth variants, full selection screen docs |
 
 If the mod updates after this documentation, in-game behavior takes precedence. Check GitHub releases for changes.

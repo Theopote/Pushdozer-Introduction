@@ -2,7 +2,7 @@
 
 > Pushdozer is a simple yet powerful Minecraft terrain editing mod that gives builders and creators intuitive tools for large-scale terrain modifications. Whether leveling mountains, digging tunnels, batch-planting vegetation, or processing shorelines and surface conversions, Pushdozer makes it effortless.
 
-**Documentation version: v1.1.2** · Minecraft 1.21.10 · Fabric · 11 languages built in
+**Documentation version: v1.2.0** · Minecraft 1.21.10 · Fabric · 11 languages built in
 
 ## Key Features
 
