@@ -42,98 +42,99 @@ Creative mode → Inventory → Tools tab → Pushdozer
 
 ---
 
-## 2. Main Config Screen (K key)
+## 2. Left-Docked Config Sidebar (K key)
+
+The sidebar docks to the left edge without pausing or blurring the 3D world so you can inspect the live brush preview while tweaking values:
 
 ```
-┌─────────────────────────────────┐
-│     Pushdozer Configuration     │
+┌─────────────────────────────────┐  ┌──────────────────────────────┐
+│     Pushdozer Configuration     │  │   Select Work Mode (Flyout)  │
+├─────────────────────────────────┤  ├───────────────┬──────────────┤
+│ ▎Work Mode                      │  │ ☑ Excavate    │   Place      │
+│ [Excavate Mode               ▶] │──▶   Smooth      │   Roughen    │
+│ [Select Blocks to Destroy     ] │  │   Convert     │   Bone Meal  │
+│                                 │  │   Batch Plant │   Shoreline  │
+│ ▎Brush Shape                    │  │   Fluid Fill  │   Two-Pt Ramp│
+│ [Box                         ▶] │  └───────────────┴──────────────┘
+│ Length: █████░░░░░ 5            │
+│ Width:  █████░░░░░ 5            │
+│ Height: █████░░░░░ 5            │
+│ [☑Center] [Bottom] [Top]        │
+│                                 │
+│ ▎Height Config                  │
+│ [Lock Current Y (Y=64)       ▶] │
+│ [Elevation Grid: On           ] │
+│                                 │
+│ ▎Display Mode                   │
+│ [None       ] [☑ Wireframe    ] │
+│ [Point Cloud] [Surface        ] │
+│                                 │
+│ ▎Maximum Operation Distance     │
+│ Max Distance: ████░░░░░░ 20     │
+│ [Status HUD: On               ] │
 ├─────────────────────────────────┤
-│ [Brush Shape: Box        ▼] [Config] │
-│ [Work Mode: Excavate     ▼] [Config] │
-│ [Display Mode: Wireframe      ]      │
-│ Max Distance: ████████░░ 20          │
-│ [Height Config]                      │
-│ [Save and Close]                     │
+│ [        Save and Close       ] │
 └─────────────────────────────────┘
 ```
 
-| Area | Shortcut | Description |
-|------|----------|-------------|
-| Brush Shape ▼ | `U` | Expand 8 geometry list |
-| Config (brush) | — | Size slider sub-panel |
-| Work Mode ▼ | `G` | Expand 8 mode list |
-| Config (mode) | — | Mode-specific settings |
-| Display Mode | `V` | Cycle preview |
-| Distance slider | `↑`/`↓` | 1–99 |
-| Height Config | — | Four height modes |
-| Save and Close | — | Save and sync |
+| Section | Shortcut | Description |
+|---------|----------|-------------|
+| Work Mode ▶ | `G` | 2-column flyout for 10 modes; mode params inline below |
+| Brush Shape ▶ | `U` / `Ctrl+Scroll` | 2-column flyout for 8 shapes; inline size sliders + anchor (Center/Bottom/Top) |
+| Height Config ▶ | — | Flyout for 4 height modes; inline Y slider/re-lock + 3D Elevation Grid toggle |
+| Display Mode | `V` | 2×2 one-click preview grid |
+| Max Operation Distance | `↑`/`↓` / `Alt+Scroll` | Distance slider (1–99) + Status HUD toggle |
+| Save and Close | `Esc` / `K` | Save locally and sync to server |
 
-<!-- Screenshot placeholder: full main config screen -->
+<!-- Screenshot placeholder: full left-docked config sidebar with flyout -->
 
 ---
 
-## 3. Work Mode Selection Panel
+## 3. Work Mode Flyout Selector
 
-Click **Work Mode ▼** for centered panel:
+Click **Work Mode ▶** to open the 2-column flyout to the right listing all **10** work modes (including **Fluid Fill/Drain** and **Two-Point Ramp**). Clicking selects the mode and immediately updates the inline controls below.
 
-```
-┌──────────────────────┐
-│  Select Work Mode    │
-├──────────────────────┤
-│  ☑ Excavate          │  ← selected highlight
-│    Place             │
-│    Smooth            │
-│    Surface Roughen   │
-│    Surface Convert   │
-│    Bone Meal         │
-│    Batch Plant       │
-│    Shoreline Process │
-└──────────────────────┘
-```
-
-<!-- Screenshot placeholder: work mode panel -->
+<!-- Screenshot placeholder: 2-column work mode flyout -->
 
 ---
 
-## 4. Smooth Config Sub-panel
+## 4. Smooth Inline Controls
 
 ```
 ┌─────────────────────────────┐
-│   Smooth Configuration    │
-├─────────────────────────────┤
-│ ☑ Standard Smooth         │
-│   Adaptive Smooth         │
-│   Raise                   │
-│   Lower                   │
-│ Smooth Strength: ███░ 0.50│
-│ [Done]                    │
+│ ▎Work Mode                  │
+│ [Smooth                  ▶] │
+│ [☑Standard ] [  Adaptive  ] │
+│ [  Raise   ] [  Lower     ] │
+│ Smooth Strength: ████░ 50%  │
 └─────────────────────────────┘
 ```
 
-- Selected variant marked with ☑
-- Hover buttons for tooltips
-- Raise/Lower relabels slider to depth
+- Selected variant shows ☑ and a gold border
+- Hover buttons for algorithm tooltips
+- Raise/Lower relabels the slider to Raise Strength / Lower Strength
 
-<!-- Screenshot placeholder: smooth config panel -->
+<!-- Screenshot placeholder: smooth inline controls -->
 
 ---
 
-## 5. Surface Convert Sub-panel
+## 5. Surface Convert Inline Controls (with Slope Filter)
 
 ```
 ┌─────────────────────────────┐
-│   Surface Convert           │
-├─────────────────────────────┤
-│ [🌿] ████████░░ 60%  [×]   │  ← row: icon + % + delete
-│ [🟫] ████░░░░░░ 40%  [×]   │
-│ Distribution: Natural patches│
-│ Allow artificial: Off        │
-│ [Add Block] [Normalize]      │
-│ [Done]                       │
+│ ▎Work Mode                  │
+│ [Surface Convert         ▶] │
+│ [🌿] [×] ██████░░░░ 60%     │  ← icon + delete + % slider
+│ [🟫] [×] ████░░░░░░ 40%     │
+│ [Distribution: Natural      ]│
+│ [Slope Filter: Flat Only    ]│
+│ Slope Angle: ████░░░░░░ 35°  │
+│ [Allow artificial: Off      ]│
+│ [Add Block  ] [Split Evenly ]│
 └─────────────────────────────┘
 ```
 
-<!-- Screenshot placeholder: surface convert panel at max blocks -->
+<!-- Screenshot placeholder: surface convert inline controls -->
 
 ---
 
@@ -174,16 +175,26 @@ Click **Work Mode ▼** for centered panel:
 
 ---
 
-## 8. In-Game Preview
+## 8. In-Game Preview, 3D Guides & Status HUD
 
-| Mode | Visual |
-|------|--------|
-| Wireframe | White outline |
+| Visual | Appearance |
+|--------|------------|
+| Wireframe | White brush outline |
 | Point Cloud | Sampled surface points |
-| Surface | Semi-transparent white faces |
-| None | No preview |
+| Surface | Semi-transparent white faces (greedy-meshed) |
+| Target Highlight | Cyan 3D wireframe on the crosshair target block |
+| Elevation Grid | Amber 3D horizontal reference grid when height mode ≠ No Limit |
+| Bottom-Left Status HUD | Shows active mode (green `●` while dragging), brush size & anchor, height & distance |
 
-Preview is client-only, shown when holding Pushdozer and mode ≠ None.
+```
+┌──────────────────────────────┐
+│┃ Smooth · Adaptive Smooth ●  │  ← accent bar (green during drag stroke)
+│┃ Box  8×8×3 [Bottom]         │
+│┃ Y: Y=64  |  Dist: 20        │
+└──────────────────────────────┘
+```
+
+Previews and HUD are client-only and visible while holding Pushdozer.
 
 <!-- Screenshot placeholder: four preview modes side by side -->
 
@@ -214,7 +225,9 @@ Options → Controls → Pushdozer
 | V | Cycle display mode |
 | Ctrl+Z | Undo |
 | Ctrl+Y | Redo |
-| ↑ / ↓ | Operation distance |
+| ↑ / ↓ | Operation distance ±1 |
+| Ctrl + Scroll | Brush size ±1 (`+Shift` for ±3) |
+| Alt + Scroll | Operation distance ±1 (`+Shift` for ±5) |
 
 <!-- Screenshot placeholder: Pushdozer keybindings in controls -->
 

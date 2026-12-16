@@ -74,8 +74,9 @@ All selection screens share these interactions:
 
 **Entry**:
 
-- Place Config → **Natural Block**
-- Surface Convert Config → click block icon / **Add Block**
+- Place → **Specific Block** → click block button
+- Surface Convert → **Add Block**
+- Two-Point Ramp → **Specific Block** → click block button
 
 **Title**: Select Terrain Blocks
 

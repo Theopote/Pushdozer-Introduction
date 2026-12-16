@@ -6,12 +6,12 @@
 
 | Item | Value |
 |------|-------|
-| Path | `.minecraft/config/pushdozer_config.json` |
-| Format | JSON, nested structure (`brush` / `surface` / `planting` / `shoreline` / `preview`) |
+| Path | `.minecraft/config/pushdozer_config.json` (client/player); `config/pushdozer_server.json` (server admin) |
+| Format | JSON, nested structure (`brush` / `surface` / `planting` / `shoreline` / `preview` / `fluid` / `ramp`) |
 
 ## Structure
 
-The config file has 5 main sections. The block below is a **structure overview** with placeholders—it is **not valid JSON** and cannot be pasted directly:
+The client config file has **7** main sections. The block below is a **structure overview** with placeholders—it is **not valid JSON** and cannot be pasted directly:
 
 ```json
 {
@@ -20,7 +20,9 @@ The config file has 5 main sections. The block below is a **structure overview**
   "surface": { "...": "see full example below" },
   "planting": { "...": "see full example below" },
   "shoreline": { "...": "see full example below" },
-  "preview": { "...": "see full example below" }
+  "preview": { "...": "see full example below" },
+  "fluid": { "...": "see full example below" },
+  "ramp": { "...": "see full example below" }
 }
 ```
 
@@ -36,6 +38,7 @@ All fields below are valid and match the mod's first-run defaults:
     "ignoredBlockIds": [],
     "shape": "Box",
     "geometryType": "BOX",
+    "brushAnchor": "CENTER",
     "radius": 5,
     "length": 5,
     "width": 5,
@@ -75,7 +78,9 @@ All fields below are valid and match the mod's first-run defaults:
     ],
     "convertArtificialSurfaces": false,
     "surfaceConvertDistribution": "PATCHY",
-    "surfaceConvertMaxBelowSurfaceDepth": 3
+    "surfaceConvertMaxBelowSurfaceDepth": 3,
+    "surfaceConvertSlopeFilter": "ALL",
+    "surfaceConvertSlopeAngle": 35
   },
   "planting": {
     "plantType": "TREES",
@@ -98,7 +103,20 @@ All fields below are valid and match the mod's first-run defaults:
   },
   "preview": {
     "displayMode": "WIREFRAME",
-    "maxOperationDistance": 20
+    "maxOperationDistance": 20,
+    "hudEnabled": true,
+    "showElevationPlane": true
+  },
+  "fluid": {
+    "operation": "FILL",
+    "fluidType": "WATER"
+  },
+  "ramp": {
+    "width": 5,
+    "softEdge": 2,
+    "clearanceHeight": 4,
+    "surfaceMode": "ADAPTIVE_BIOME",
+    "surfaceBlockId": "minecraft:cobblestone"
   }
 }
 ```
@@ -116,13 +134,16 @@ All fields below are valid and match the mod's first-run defaults:
 | `SURFACE_CONVERT` | Surface Convert |
 | `BONE_MEAL` | Bone Meal |
 | `BATCH_PLANT` | Batch Plant |
-| `SHORELINE_PROCESS` | Shoreline Process |
+| `SHORELINE_PROCESS` | Shoreline Material Transition |
+| `FLUID_FILL` | Fluid Fill/Drain |
+| `RAMP_PATH` | Two-Point Ramp |
 
 ### brush — Brush & Height
 
 | Field | Description | Default |
 |-------|-------------|---------|
 | `geometryType` | Geometry type | `BOX` |
+| `brushAnchor` | Vertical brush anchor (`CENTER` / `BOTTOM` / `TOP`) | `CENTER` |
 | `radius` / `length` / `width` / `height` etc. | Size parameters per geometry | `5` |
 | `heightMode` | Height mode | `NO_LIMIT` |
 | `lockedHeight` | Locked/custom height value | `0` |
@@ -150,7 +171,9 @@ All fields below are valid and match the mod's first-run defaults:
 | `surfaceConvertBlocks` | Surface convert blocks & percentages | grass block 100% |
 | `surfaceConvertDistribution` | Distribution mode | `PATCHY` (natural patches) |
 | `convertArtificialSurfaces` | Allow converting artificial blocks | `false` |
-| `surfaceConvertMaxBelowSurfaceDepth` | Depth below surface for conversion | `3` |
+| `surfaceConvertMaxBelowSurfaceDepth` | Depth below surface for conversion (−1 to 16, JSON only) | `3` |
+| `surfaceConvertSlopeFilter` | Slope filter (`ALL` / `FLAT_ONLY` / `STEEP_ONLY`) | `ALL` |
+| `surfaceConvertSlopeAngle` | Slope angle threshold (10–80°) | `35` |
 
 **placeMode values**: `ADAPTIVE_BIOME`, `NATURAL_BLOCK`
 
@@ -191,14 +214,71 @@ All fields below are valid and match the mod's first-run defaults:
 
 **shorelineType values**: `BEACH`, `EMBANKMENT`, `ADAPTIVE`, `MUDDY`, `ROCKY`, `CUSTOM`
 
-### preview — Preview & Distance
+### preview — Preview, Distance & HUD
 
 | Field | Description | Default |
 |-------|-------------|---------|
 | `displayMode` | Display mode | `WIREFRAME` |
-| `maxOperationDistance` | Max operation distance | `20` |
+| `maxOperationDistance` | Max operation distance (1–99) | `20` |
+| `hudEnabled` | Bottom-left Status HUD toggle | `true` |
+| `showElevationPlane` | 3D elevation reference grid toggle | `true` |
 
 **displayMode values**: `WIREFRAME`, `POINT_CLOUD`, `SURFACE`, `NONE`
+
+### fluid — Fluid Fill/Drain
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `operation` | Operation (`FILL` / `DRAIN`) | `FILL` |
+| `fluidType` | Fluid type (`WATER` / `LAVA`) | `WATER` |
+
+### ramp — Two-Point Ramp
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `width` | Core flat road width (1–25) | `5` |
+| `softEdge` | Side slope blend width (0–8) | `2` |
+| `clearanceHeight` | Headroom carved above ramp (0–12) | `4` |
+| `surfaceMode` | Core material mode (`ADAPTIVE_BIOME` / `NATURAL_BLOCK`) | `ADAPTIVE_BIOME` |
+| `surfaceBlockId` | Block ID when `NATURAL_BLOCK` is used | `minecraft:cobblestone` |
+
+---
+
+## Server Admin Config (`pushdozer_server.json`)
+
+Dedicated servers generate `config/pushdozer_server.json` on first startup. After editing, run `/pushdozer reload` (OP level ≥ 2) to hot-reload without restarting:
+
+```json
+{
+  "maxBrushRadius": 64,
+  "minPermissionLevel": 0,
+  "requireCreativeMode": false,
+  "operationCooldownMs": 0,
+  "whitelistEnabled": false,
+  "allowedPlayers": [],
+  "disabledWorkModes": []
+}
+```
+
+| Field | Range / Type | Default | Description |
+|-------|--------------|---------|-------------|
+| `maxBrushRadius` | 1–64 | `64` | Maximum allowed brush size parameter on multiplayer servers |
+| `minPermissionLevel` | 0–4 | `0` | Minimum OP permission level required to use Pushdozer |
+| `requireCreativeMode` | boolean | `false` | Require players to be in Creative mode |
+| `operationCooldownMs` | 0–60000 (ms) | `0` | Per-player cooldown between terrain operations |
+| `whitelistEnabled` | boolean | `false` | Enable player whitelist (OP level ≥ 2 bypasses automatically) |
+| `allowedPlayers` | string[] | `[]` | Allowed player names or UUIDs (case-insensitive) |
+| `disabledWorkModes` | string[] | `[]` | Disabled `WorkMode` enum names (e.g. `"FLUID_FILL"`, `"RAMP_PATH"`) |
+
+---
+
+## Data Pack Tags
+
+Pushdozer exposes block and biome tags under `data/pushdozer/tags/` for modpacks and data packs:
+
+- `pushdozer:decorative` — decorative blocks replaceable by Place mode
+- `pushdozer:surface_convertible_source` — extra source blocks allowed in Surface Convert (empty by default)
+- `pushdozer:surface_convert_protected` — blocks always protected from Surface Convert (empty by default)
 
 ## Legacy Migration
 

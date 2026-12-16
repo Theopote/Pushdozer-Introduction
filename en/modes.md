@@ -1,8 +1,8 @@
 # Work Modes
 
-Pushdozer provides **8** player-facing work modes. Press `G` to cycle. Each mode has its own **Config** sub-panel in the configuration screen.
+Pushdozer provides **10** player-facing work modes. Press `G` to cycle. Selecting a mode in the left config sidebar displays all of its parameters **inline** right below.
 
-> **Execution**: Hold the Pushdozer in your main hand or offhand, **right-click** the target. Shortcuts only change settings—they do not modify terrain directly.
+> **Execution**: Hold Pushdozer in your main hand or offhand and **right-click** the target (or hold right-click and drag to merge the whole stroke into one undo step). Shortcuts and scroll adjustments only change settings.
 
 ## Player overview
 
@@ -12,12 +12,14 @@ Pushdozer provides **8** player-facing work modes. Press `G` to cycle. Each mode
 | Place | Optional fill | Yes | — | Fill holes, surface |
 | Smooth (4 variants) | Yes | May rebuild surface | — | Level, raise/lower |
 | Surface Roughen | Yes | May rebuild surface | — | Naturalize flat terrain |
-| Surface Convert | No | Yes | — | Mix grass/sand/stone |
+| Surface Convert | No | Yes (with slope filter) | — | Mix materials, cliff/flat layering |
 | Bone Meal | Depends on growth | Depends on result | Can promote | Fertilize crops/plants |
 | Batch Plant | — | — | Yes | Forests, vegetation |
 | Shoreline Process | Usually no | Yes | Optional | Naturalize shores |
+| **Fluid Fill/Drain** | No | Adds/removes fluids | — | Flood lakes/rivers, drain water/lava |
+| **Two-Point Ramp** | Yes | Yes | — | Build graded ramps and paths from A to B |
 
-**G cycle order**: Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process
+**G cycle order**: Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp
 
 ---
 
@@ -196,14 +198,16 @@ Follows general height filtering.
 3. Choose distribution mode
 4. Right-click
 
-### Blocks and distribution
+### Blocks, distribution & slope filter
 
 | Option | Description |
 |--------|-------------|
-| Block list | Up to 5 types with percentages; default grass 100% |
-| **Natural Patches** | Fixed-seed Perlin noise for coherent patches |
-| **Scatter** | Independent random per column |
-| **Allow artificial** | Off by default; containers and block entities always protected |
+| Block list | Up to 5 types with percentages; default Grass Block 100%; sliders auto-rebalance to 100% |
+| **Natural patches** | Fixed-seed Perlin noise for coherent patches |
+| **Random scatter** | Independent random per column |
+| **Slope Filter (Slope Paint)** | **All Slopes** (default) / **Flat Only** (≤ angle) / **Steep Only** (≥ angle) for natural grass-on-flats and stone-on-cliffs layering |
+| **Slope Angle** | 10°–80° (default 35°; 45° is a 1:1 slope), shown when Slope Filter is not All Slopes |
+| **Allow artificial surfaces** | Off by default; containers and block entities always protected |
 
 ### Height limits
 
@@ -346,4 +350,74 @@ Follows general height filtering; plants need valid ground.
 | Natural riverbank | Adaptive | 3–5 |
 | Swamp | Muddy | 4–6 |
 
-> Material and biome rules: [Shoreline Presets](shoreline.md). Step-by-step: [Workflows](workflows.md).
+> Material and biome rules: [Shoreline Presets](shoreline.md).
+
+---
+
+## Fluid Fill/Drain
+
+**What it does**: Fills air and replaceable blocks inside the brush up to a target surface height with Water or Lava, or drains matching fluids cleanly.
+
+### How to use
+
+1. Select **Fluid Fill/Drain** in the left config sidebar
+2. Choose **Fill** or **Drain**
+3. Choose **Water** or **Lava**
+4. For an exact water level when filling, set **Lock Current Y** or **Custom Height** under **Height Config**
+5. Right-click the target area
+
+### Behavior & surface Y
+
+| Operation | Behavior |
+|-----------|----------|
+| **Fill** | Fills air and replaceable blocks at `Y ≤ surfaceY` inside the brush; Water also sets `waterlogged=true` on waterloggable blocks |
+| **Drain** | Removes all matching fluid inside the brush; Water also removes bubble columns and clears `waterlogged` states |
+
+- **Fill surface Y**: follows **Height Config** (`lockedHeight` for Lock/Custom, `foot Y − 1` for Follow Player, aimed block Y when No Limit).
+- **Drain** ignores surface Y cutoff and clears all matching fluid inside the brush.
+
+### Recommended settings
+
+| Scenario | Operation / Fluid | Height |
+|----------|-------------------|--------|
+| Fill a lake to exact level | Fill + Water | Custom Y=62 (or Lock) |
+| Nether lava basin | Fill + Lava | Lock Current Y |
+| Dry an underwater build site | Drain + Water | No Limit |
+
+---
+
+## Two-Point Ramp
+
+**What it does**: Sets start point A and end point B, then builds a smooth graded ramp or path between them with cosine-blended side slopes and carved headroom clearance.
+
+### How to use
+
+1. Select **Two-Point Ramp** in the left config sidebar and tune width, edge blend, clearance, and surface material
+2. **First right-click** sets start point A (action bar confirms coordinates)
+3. **Second right-click** sets end point B and builds the ramp
+4. **Sneak + right-click** anytime to clear the stored start point
+
+### Parameters
+
+| Parameter | Range | Default | Description |
+|-----------|-------|---------|-------------|
+| **Ramp Width** | 1–25 blocks | 5 | Flat core width of the path |
+| **Edge Blend** | 0–8 blocks | 2 | Cosine-blended side transition into surrounding terrain |
+| **Clearance** | 0–12 blocks | 4 | Headroom carved clear above the ramp core (skips fluids) |
+| **Surface** | Adaptive Biome / Specific Block | Adaptive | Specific Block defaults to Cobblestone; fills downward up to 24 blocks to solid ground |
+
+### Common mistakes
+
+- Maximum horizontal distance between A and B is **128 blocks**; chain multiple segments for longer roads
+- Start/end points use the raw aimed block and are **not** affected by brush geometry or anchor
+- Changing dimensions automatically clears any stored anchor from the previous dimension
+
+### Recommended settings
+
+| Scenario | Width | Edge Blend | Clearance | Surface |
+|----------|-------|------------|-----------|---------|
+| Natural mountain trail | 3–5 | 2–3 | 4 | Adaptive Biome |
+| Castle road | 7–11 | 3–4 | 6 | Specific Block (e.g. Cobblestone) |
+| Tunnel ramp | 5–7 | 0–1 | 5–6 | Specific Block |
+
+> Step-by-step guides: [Workflows](workflows.md).

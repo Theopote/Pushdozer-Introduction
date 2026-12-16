@@ -8,22 +8,25 @@ One-page cheat sheet for Pushdozer. Full parameters, in-game messages, and mecha
 
 All shortcuts (including `K`) work when the Pushdozer is in your main hand or offhand.
 
-## Key Bindings
+## Key Bindings & Scroll Shortcuts
 
 | Key | Action |
 |-----|--------|
-| `K` | Config screen |
-| `G` | Cycle work mode |
-| `U` | Cycle brush shape |
+| `K` | Left config sidebar |
+| `G` | Cycle work mode (10 modes) |
+| `U` | Cycle brush shape (8 shapes) |
 | `V` | Cycle display mode |
 | `↑`/`↓` | Distance ±1 |
-| `Ctrl+Z` | Undo (30 steps) |
+| `Ctrl + Scroll` | Brush size ±1 (`+Shift` for ±3) |
+| `Alt + Scroll` | Distance ±1 (`+Shift` for ±5) |
+| `Ctrl+Z` | Undo (30 steps; drag strokes merge) |
 | `Ctrl+Y` | Redo |
-| **Right-click** | Execute (main or offhand) |
+| **Right-click** | Execute / hold-drag stroke (main or offhand) |
+| **Sneak + Right-click** | Two-Point Ramp: clear start point |
 
 ---
 
-## Work Modes (G cycle)
+## Work Modes (G cycle, 10 modes)
 
 | # | Mode | One-liner |
 |---|------|-----------|
@@ -31,10 +34,12 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 | 2 | Place | Fill natural blocks |
 | 3 | Smooth | 4 variants reshape height |
 | 4 | Surface Roughen | Add noise variation |
-| 5 | Surface Convert | Mix materials by % |
+| 5 | Surface Convert | Mix materials by % & slope |
 | 6 | Bone Meal | Grow plants |
 | 7 | Batch Plant | Batch vegetation |
 | 8 | Shoreline | Water-edge material blend |
+| 9 | Fluid Fill/Drain | Fill or drain water/lava |
+| 10 | Two-Point Ramp | Graded ramp/path between two points |
 
 ---
 
@@ -42,7 +47,7 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 
 Sphere → Box → Octahedron → Cylinder → Cone → Ellipsoid → Tetrahedron → Triangular Prism
 
-Size: **1–64**
+Size: **1–64** · Anchor: **Center / Bottom / Top**
 
 ---
 
@@ -54,11 +59,11 @@ Wireframe → Point Cloud → Surface → None
 
 ## Height Quick Reference
 
-| Mode | Excavate | Place |
-|------|----------|-------|
-| No Limit | Any | Any |
-| Follow Player | Y ≥ foot Y | Y ≤ foot Y−1 |
-| Lock/Custom | Y ≥ lock+1 | Y ≤ lock |
+| Mode | Excavate | Place | Fluid Fill Surface |
+|------|----------|-------|--------------------|
+| No Limit | Any | Any | Aimed block Y |
+| Follow Player | Y ≥ foot Y | Y ≤ foot Y−1 | foot Y−1 |
+| Lock/Custom | Y ≥ lock+1 | Y ≤ lock | lock Y |
 
 ---
 
@@ -78,13 +83,16 @@ Wireframe → Point Cloud → Surface → None
 | Item | Value |
 |------|-------|
 | Mode | Excavate |
-| Geometry | Box 5³ |
-| Display | Wireframe |
+| Geometry | Box 5³ (Anchor: Center) |
+| Display | Wireframe (HUD on, 3D elevation grid on) |
 | Distance | 20 |
 | Height | No Limit |
 | Excavate whitelist | **Empty** |
 | Smooth | Adaptive 0.5 |
+| Surface Convert | Grass Block 100%, Patchy, All Slopes (35°) |
 | Shoreline | Adaptive, width 3 |
+| Fluid Fill/Drain | Fill, Water |
+| Two-Point Ramp | Width 5, Edge Blend 2, Clearance 4 |
 
 ---
 
@@ -95,7 +103,7 @@ Wireframe → Point Cloud → Surface → None
 | Excavate no effect | Select breakable blocks |
 | No preview | Display ≠ None, hold tool |
 | Undo fails | Wait 300ms; check region busy |
-| Multiplayer blocked | Brush ≤64; read action bar |
+| Multiplayer blocked | Check `pushdozer_server.json` (OP/whitelist/cooldown/disabled modes/radius); read action bar |
 
 ---
 

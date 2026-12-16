@@ -106,6 +106,7 @@ Effects, recommended ranges, and combo tips for each work mode. Defaults: [Refer
 | Block count | 2–3 most natural; 5 for complex mixes |
 | Percentages | Primary 50–70%, secondary 15–30%, accent 5–10% |
 | Distribution | **Patches** for natural; **Scatter** for even mix |
+| Slope Filter | **Flat Only** for grass/snow, **Steep Only** for rock; 35°–45° feels most natural |
 | Artificial | Off by default; enable for built areas |
 | Brush | Medium size, overlapping strokes |
 
@@ -142,6 +143,27 @@ Effects, recommended ranges, and combo tips for each work mode. Defaults: [Refer
 | Brush height | 1–2 to avoid affecting high ground |
 
 See [Shoreline Presets](shoreline.md).
+
+---
+
+## Fluid Fill/Drain
+
+| Parameter | Tips |
+|-----------|------|
+| Waterline | Use **Custom Height** or **Lock Current Y** with **Elevation Grid** on for exact lakes |
+| Brush shape | Box for rectangular pools; Sphere/Cylinder for natural basins |
+| Draining | **Drain + Water** also clears waterlogged slabs/fences and bubble columns |
+
+---
+
+## Two-Point Ramp
+
+| Parameter | Range | Tips |
+|-----------|-------|------|
+| Ramp Width | 1–25 | Trails 3–5; main roads 7–11 |
+| Edge Blend | 0–8 | Open hillsides 2–4; tunnels or retaining walls 0–1 |
+| Clearance | 0–12 | Foot traffic 4; mounted/wide roads 5–7 |
+| Segment length | ≤ 128 | Split curved or long roads into chained segments |
 
 ---
 

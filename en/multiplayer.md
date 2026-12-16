@@ -28,11 +28,17 @@ flowchart LR
 - Large operations use a batch queue: up to 500 blocks per batch, 100ms delay
 - Undo/redo also syncs to all clients
 
-### Permissions (confirmed in code)
+### Permissions & Server Limits (Built-in `pushdozer_server.json`)
 
-- **All players can use Pushdozer by default** — the server only validates brush size parameters are within 1–64 (`OperationPermissions`)
-- Operations with ≤50 blocks sync immediately; larger operations batch (≤500 blocks per batch, 100ms interval)
-- Undo history: 30 steps per player per dimension, 300 ms cooldown
+- Singleplayer worlds are unrestricted. Multiplayer servers enforce built-in limits from **`config/pushdozer_server.json`** (`OperationPermissions`):
+  - **Max brush size** (`maxBrushRadius`, 1–64, default 64)
+  - **Minimum OP level** (`minPermissionLevel`, 0–4, default 0)
+  - **Require Creative mode** (`requireCreativeMode`, default `false`)
+  - **Per-player cooldown** (`operationCooldownMs`, 0–60000 ms, default 0)
+  - **Player whitelist** (`whitelistEnabled` + `allowedPlayers` by name or UUID; OP ≥ 2 bypasses automatically)
+  - **Disabled work modes** (`disabledWorkModes`, enum names such as `"FLUID_FILL"`, `"RAMP_PATH"`)
+- Operations with ≤50 blocks sync immediately; larger operations batch (≤500 blocks per batch, 100ms interval); edits >512 blocks schedule across ticks (≤1024 blocks/tick)
+- Undo history: 30 steps per player per dimension, 300 ms cooldown; continuous right-click drag strokes merge into a single undo step
 
 ### Area protection plugins (not officially tested)
 
@@ -90,27 +96,33 @@ Config is saved locally at `config/pushdozer_config.json` and synced to the serv
 
 ## Dedicated Server Setup
 
-1. Install **Fabric Loader**, **Fabric API**, and **Pushdozer** in the server's `mods` folder
+1. Install **Fabric Loader (≥ 0.19.5)**, **Fabric API**, and **Pushdozer** in the server's `mods` folder
 2. Clients need matching Pushdozer and Fabric API versions
-3. No extra config files; loads automatically with the world
+3. First startup generates `config/pushdozer_server.json` automatically (open to all players with max brush 64 by default)
 4. Each player uses local config; operations execute on the server
 
 > Players without Pushdozer on the client cannot use the tool but can still join.
 
 ## Server Administrators
 
-Pushdozer requires no additional server configuration.
+### Built-in Server Config & Hot Reload
 
-### Player-facing recommendations
+Edit `config/pushdozer_server.json` to control multiplayer limits (full field reference in [Configuration · Server Admin Config](configuration.md#server-admin-config-pushdozer_serverjson)), then hot-reload without restarting:
 
-1. Use area protection plugins to block modifications in specific regions (configure and test yourself)
-2. Monitor server logs for Pushdozer operation records
+```
+/pushdozer reload
+```
 
-### Developer / extension points (not built-in)
+> Requires OP level ≥ 2. Prints the reloaded max brush radius, minimum OP level, and cooldown.
 
-These are **extensible interfaces** in source code, not out-of-the-box features:
+### Additional Recommendations
 
-- Extend `OperationPermissions` to integrate LuckPerms or similar
+1. Use area protection plugins to restrict specific regions if needed (configure and test yourself)
+2. Monitor server logs for Pushdozer operation and denial records
+
+### Developer / Extension Points
+
+- Extend `OperationPermissions` to integrate LuckPerms or granular permission nodes
 - Custom batching and network sync strategies
 
 For technical details, see [MULTIPLAYER_SUPPORT.md](https://github.com/Theopote/Pushdozer_Mod/blob/main/docs/MULTIPLAYER_SUPPORT.md). Note: some values in that doc may lag behind current code — **source code is authoritative** (current brush limit is 64, not 100).

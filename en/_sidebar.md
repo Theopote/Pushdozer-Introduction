@@ -9,7 +9,7 @@
   * [Quick Reference](cheatsheet.md)
 
 * **03. Work Modes**
-  * [8 Work Modes](modes.md)
+  * [10 Work Modes](modes.md)
   * [Shoreline Presets](shoreline.md)
 
 * **04. Brush & Range**

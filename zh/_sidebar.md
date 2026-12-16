@@ -9,7 +9,7 @@
   * [速查表](cheatsheet.md)
 
 * **03. 工作模式**
-  * [8 种工作模式](modes.md)
+  * [10 种工作模式](modes.md)
   * [水岸预设](shoreline.md)
 
 * **04. 笔刷与操作范围**

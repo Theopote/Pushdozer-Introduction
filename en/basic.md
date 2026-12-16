@@ -6,11 +6,11 @@
 
 | Component | Version |
 |-----------|---------|
-| Minecraft | 1.21.11 |
-| Fabric Loader | ≥ 0.18.2 |
-| Fabric API | Matching 1.21.11 build |
-| Java | 21 (required for both development and runtime) |
-| Optional | ModMenu (quick links in the mod list) |
+| Minecraft | 1.21.10 |
+| Fabric Loader | ≥ 0.19.5 |
+| Fabric API | Matching 1.21.10 build (e.g. 0.138.4+1.21.10) |
+| Java | 21+ (Java 21 required at runtime) |
+| Optional | ModMenu (≥ 16.0.1, quick config button and links in mod list) |
 
 ### Installation
 
@@ -32,43 +32,46 @@
 
 ## Config Screen Overview
 
-Press `K` to open the configuration screen. Main areas from top to bottom:
+Press `K` to open the **left-docked sidebar** configuration screen (does not pause the game or blur the 3D world, so you can inspect the live brush preview). Five scrollable sections from top to bottom:
 
-| Area | Description |
-|------|-------------|
-| **Brush Shape** | Select one of 8 geometries; click **Config** to adjust size (1–64) |
-| **Work Mode** | Select one of 8 modes; click **Config** for mode-specific settings |
-| **Display Mode** | Switch brush preview (Wireframe / Point Cloud / Surface / None) |
-| **Max Operation Distance** | Slider or `↑`/`↓` keys (1–99, default 20) |
-| **Height Config** | Set height restriction mode |
-| **Save and Close** | Save settings and close the screen |
+| Section | Description |
+|---------|-------------|
+| **Work Mode** | Opens a right flyout to pick from 10 modes, with all parameters for the active mode inline below |
+| **Brush Shape** | Opens a right flyout to pick from 8 geometries, with inline size sliders (1–64) and **Brush Anchor** (Center / Bottom / Top) |
+| **Height Config** | Choose one of 4 height modes, adjust custom Y or re-lock, and toggle the **3D Elevation Grid** |
+| **Display Mode** | Inline 2×2 grid for one-click preview switching (None / Wireframe / Point Cloud / Surface) |
+| **Maximum Operation Distance** | Distance slider (1–99, default 20) and bottom-left **Status HUD** toggle |
+| **Save and Close** | Pinned to the sidebar footer; saves locally and syncs to the server |
 
-You can also access the config screen via the Pushdozer button in the ModMenu mod list.
+You can also open the config screen from ModMenu (works without holding the tool on the main menu; in-world requires holding Pushdozer in either hand).
 
 ## Interaction Requirements
 
-Hold the Pushdozer in your **main hand or offhand** to use all shortcuts, including `K` for the config screen. ModMenu also opens the config screen without holding the tool.
+Hold the Pushdozer in your **main hand or offhand** to use all shortcuts, scroll-wheel quick adjustments, and the bottom-left Status HUD, including `K` for the config screen. From the title screen, ModMenu also opens the config screen without holding the tool.
 
 | Action | Main hand | Offhand |
 |--------|-----------|---------|
 | Shortcuts (K/G/U/V/↑↓/Ctrl+Z/Y) | ✓ | ✓ |
-| Right-click to execute | ✓ | ✓ |
+| Quick scroll adjustments (Ctrl/Alt + Scroll) | ✓ | ✓ |
+| Right-click to execute / hold-drag stroke | ✓ | ✓ |
 
-## Default Key Bindings
+## Default Key Bindings & Scroll Shortcuts
 
-Shortcuts respond when the Pushdozer is in your main hand or offhand. Rebind them in Minecraft's control settings.
+Shortcuts and scroll adjustments respond when Pushdozer is in your main hand or offhand. Rebind keys under **Options → Controls → Pushdozer**.
 
 | Key | Action |
 |-----|--------|
-| `K` | Open/close configuration screen |
-| `G` | Cycle work modes |
+| `K` | Open/close left config sidebar |
+| `G` | Cycle work modes (10 modes) |
 | `U` | Cycle brush geometries (8 types) |
 | `V` | Cycle display modes (Wireframe → Point Cloud → Surface → None → …) |
-| `Ctrl+Z` | Undo last operation |
+| `Ctrl+Z` | Undo last operation (a continuous right-click drag merges into one step) |
 | `Ctrl+Y` | Redo operation |
-| `↑` / `↓` | Increase / decrease max operation distance |
+| `↑` / `↓` | Increase / decrease max operation distance (±1; also works inside the config sidebar) |
+| `Ctrl + Scroll` | Quick-adjust current brush dimensions (±1; hold `Shift` for ±3) |
+| `Alt + Scroll` | Quick-adjust max operation distance (±1; hold `Shift` for ±5) |
 
-> **Tip**: Right-click is the only way to execute operations. Shortcuts only change settings.
+> **Tip**: Right-click is the only way to execute operations. Holding right-click and dragging automatically merges the entire stroke into **one undo step** (the Status HUD shows a green `●` indicator). Shortcuts and scroll adjustments only change settings.
 
 ## 5-Minute Quick Start
 
@@ -77,17 +80,18 @@ Follow this single flow for your first terrain edit:
 | Step | Action |
 |------|--------|
 | 1. Get the tool | Creative mode → **Tools** group → **Pushdozer** |
-| 2. Open config | Hold in main hand or offhand, press `K` |
-| 3. Choose mode | Select **Excavate** → **Config** → **Select blocks to destroy**, check dirt, stone, etc. |
-| 4. Set brush | **Box** brush ~8×8×3; height mode **Lock Player Height** |
-| 5. Preview | Press `V` for **Wireframe** (default); move view to see brush bounds |
-| 6. Execute | **Right-click** the ground — blocks are cleared |
-| 7. Undo | Press `Ctrl+Z` to undo; adjust and retry as needed |
+| 2. Open config | Hold in main hand or offhand, press `K` to open the left sidebar |
+| 3. Choose mode | In **Work Mode**, select **Excavate Mode** → click **Select Blocks to Destroy** inline and check dirt, stone, etc. |
+| 4. Set brush | In **Brush Shape**, pick **Box** ~8×8×3; in **Height Config**, pick **Lock Current Y** |
+| 5. Preview | **Wireframe** is on by default (press `V` to cycle); move your view to see brush bounds, cyan target highlight, and the 3D elevation grid |
+| 6. Execute | **Right-click** (or hold and drag) over the ground — blocks are cleared |
+| 7. Undo | Press `Ctrl+Z` to undo; tweak size with `Ctrl + Scroll` and retry |
 
 Then explore:
 
 - **Place** mode to fill depressions → [Work Modes · Place](modes.md#place-mode)
-- **Batch Plant** for forests → [Workflows](workflows.md)
-- **Shoreline Process** for beaches → [Shoreline Presets](shoreline.md)
+- **Fluid Fill/Drain** to flood lakes or drain water/lava → [Work Modes · Fluid Fill/Drain](modes.md#fluid-filldrain)
+- **Two-Point Ramp** to carve sloped roads between two points → [Work Modes · Two-Point Ramp](modes.md#two-point-ramp)
+- **Batch Plant** for forests or **Shoreline Process** for beaches → [Tutorials](workflows.md) & [Shoreline Presets](shoreline.md)
 
 More scenarios: [Tutorials](workflows.md).
