@@ -1,12 +1,12 @@
 # 更新日志
 
-Pushdozer 用户文档对应模组版本 **v1.1.2**（Minecraft 1.21.10，Fabric Loader ≥ 0.19.5），并同步覆盖最新源码中的全部功能与侧边栏 UI。
+Pushdozer 用户文档对应模组版本 **v1.2.0**（Minecraft 1.21.10，Fabric Loader ≥ 0.19.5）。
 
 完整开发变更见 [GitHub CHANGELOG](https://github.com/Theopote/Pushdozer_Mod/blob/main/CHANGELOG.md)。
 
 ---
 
-## v1.1.2（含最新源码功能）
+## v1.2.0（2026-12-16）
 
 ### 新增与重构
 
@@ -20,9 +20,17 @@ Pushdozer 用户文档对应模组版本 **v1.1.2**（Minecraft 1.21.10，Fabric
 
 ### 变更
 
+- 目标运行环境：Minecraft 1.21.10，Fabric Loader ≥ 0.19.5，ModMenu ≥ 16.0.1（可选）
+
+---
+
+## v1.1.2（2026-10-10）
+
+### 变更
+
 - 平滑面板：提升/降低变体的强度滑动条分别显示「抬升强度」「降低强度」
 - 表层转换：开关文案改为「允许转换人工方块」
-- 目标运行环境：Minecraft 1.21.10，Fabric Loader ≥ 0.19.5，ModMenu ≥ 16.0.1（可选）
+- 安装包与文档版本更新至 1.1.2
 
 ---
 
@@ -68,7 +76,8 @@ Pushdozer 用户文档对应模组版本 **v1.1.2**（Minecraft 1.21.10，Fabric
 
 | 文档版本 | 对应模组 | 说明 |
 |----------|----------|------|
-| v1.1.2 | Pushdozer 1.1.2 | 当前文档；覆盖 10 种工作模式、左侧停靠侧边栏 UI、HUD/滚轮/连刷合并与 `pushdozer_server.json` |
+| v1.2.0 | Pushdozer 1.2.0 | 当前文档；覆盖 10 种工作模式、左侧停靠侧边栏 UI、HUD/滚轮/连刷合并与 `pushdozer_server.json` |
+| v1.1.2 | Pushdozer 1.1.2 | 平滑滑动条动态标签、表层转换文案更新 |
 | v1.1.1 | Pushdozer 1.1.1 | 含 8 模式 UI、4 平滑变体、完整选择界面文档 |
 
 若模组更新后 UI 或行为有变，请以游戏内实际表现为准，并参考 GitHub 发布说明。

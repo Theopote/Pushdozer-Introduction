@@ -16,7 +16,7 @@
 
 1. 安装 [Fabric 模组加载器](https://fabricmc.net/use/)
 2. 下载并安装 [Fabric API](https://modrinth.com/mod/fabric-api)
-3. 从 [Modrinth](https://modrinth.com/mod/pushdozer)（推荐）或 [GitHub Releases](https://github.com/Theopote/Pushdozer_Mod/releases) 下载 Pushdozer **v1.1.2**
+3. 从 [Modrinth](https://modrinth.com/mod/pushdozer)（推荐）或 [GitHub Releases](https://github.com/Theopote/Pushdozer_Mod/releases) 下载 Pushdozer **v1.2.0**
 4. 将 JAR 文件放入 `.minecraft/mods` 文件夹
 5. 启动游戏（客户端或专用服务器均可）
 
