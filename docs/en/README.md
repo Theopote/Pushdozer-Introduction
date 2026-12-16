@@ -2,18 +2,18 @@
 
 > Pushdozer is a simple yet powerful Minecraft terrain editing mod that gives builders and creators intuitive tools for large-scale terrain modifications. Whether leveling mountains, digging tunnels, batch-planting vegetation, or processing shorelines and surface conversions, Pushdozer makes it effortless.
 
-**Documentation version: v1.1.2** · Minecraft 1.21.11 · Fabric
+**Documentation version: v1.1.2** · Minecraft 1.21.10 · Fabric · 11 languages built in
 
 ## Key Features
 
 - 🚀 **Efficient terrain editing** — Server-authoritative execution with batch processing and multiplayer sync
-- 🎨 **8 work modes** — Excavate, Place, Smooth, Surface Roughen, Surface Convert, Bone Meal, Batch Plant, Shoreline Process
-- 📐 **8 brush geometries** — Sphere, Box, Octahedron, Cylinder, Cone, Ellipsoid, Tetrahedron, Triangular Prism
-- 📏 **4 height modes** — No Limit, Follow Player, Lock Player Height, Custom Height
-- ⚡ **4 preview modes** — Wireframe, Point Cloud, Surface, None
+- 🎨 **10 work modes** — Excavate, Place, Smooth (4 variants), Surface Roughen, Surface Convert (with Slope Filter), Bone Meal, Batch Plant, Shoreline Process, **Fluid Fill/Drain**, and **Two-Point Ramp**
+- 📐 **8 brush geometries + 3 anchors** — Sphere, Box, Octahedron, Cylinder, Cone, Ellipsoid, Tetrahedron, Triangular Prism; Center / Bottom / Top alignment
+- 📏 **4 height modes + 3D grid** — No Limit, Follow Player, Lock Current Y, Custom Height, with an optional 3D elevation reference grid
+- ⚡ **4 preview modes + Status HUD** — Wireframe, Point Cloud, Surface, None; persistent bottom-left status HUD plus `Ctrl/Alt + Scroll` quick adjustments
 - 🔍 **Block filtering** — Precisely select which blocks can be destroyed
-- 🔄 **Undo/Redo** — 30 steps of operation history per player
-- 🌐 **Multiplayer** — Real-time terrain sync with per-player independent config
+- 🔄 **Undo/Redo & stroke merging** — 30 steps per player per dimension; holding right-click to drag merges the whole stroke into a single undo action
+- 🌐 **Multiplayer & server admin controls** — Real-time terrain sync and per-player config; built-in `pushdozer_server.json` limits (radius, OP level, creative requirement, cooldown, whitelist, disabled modes) with `/pushdozer reload`
 
 [Get Started →](basic.md) · [Quick Reference →](cheatsheet.md) · [Tutorials →](workflows.md) · [Tuning →](tuning.md) · [Visual Guide →](visual-guide.md) · [Reference →](reference.md)
 

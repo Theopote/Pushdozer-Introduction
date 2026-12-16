@@ -44,6 +44,10 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 - Stored in `lockedHeight`
 - Best for specific building floors
 
+### 3D Elevation Reference Grid
+
+Whenever Height Mode is not **No Limit** and brush preview is active, an **amber 3D horizontal reference grid** (2-block spacing) is drawn at the active elevation plane. Toggle it in the **Height Config** section of the config sidebar (**Elevation Grid**, `preview.showElevationPlane`).
+
 ---
 
 ## Height Rules by Mode
@@ -64,11 +68,21 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 | Follow Player | Y ≤ player foot Y − 1 |
 | Lock / Custom | Y ≤ lockedHeight |
 
-### Smooth / Surface Roughen / Surface Convert / Bone Meal / Batch Plant
+### Smooth / Surface Roughen / Surface Convert / Bone Meal / Batch Plant / Two-Point Ramp
 
 | Height Mode | Behavior |
 |-------------|----------|
-| All | **Not restricted by height** |
+| All | **Not restricted by height** (height applies to Excavate, Place, Shoreline, and Fluid Fill surface) |
+
+### Fluid Fill/Drain
+
+| Height Mode | Fill Surface Y (`surfaceY`) | Drain Behavior |
+|-------------|-----------------------------|----------------|
+| No Limit | Aimed block Y (`basePos.getY()`) | Drains all matching fluid in brush |
+| Follow Player | Player foot `Y − 1` | Same |
+| Lock / Custom | `lockedHeight` | Same |
+
+Fill only fills air, replaceable blocks, and waterloggable blocks at `Y ≤ surfaceY` inside the brush.
 
 ### Shoreline Process
 
@@ -103,7 +117,7 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 | Underground digging | No Limit | Excavate |
 | Build at Y=64 | Custom Y=64 | Excavate or Place |
 | Shoreline near water only | Follow + Below | Shoreline |
-| Shoreline exclude underwater | Custom + Above | Shoreline |
+| Flood a lake to exact Y=62 | Custom Y=62 or Lock | Fluid Fill/Drain |
 
 ---
 
@@ -126,6 +140,6 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 
 ## Related Docs
 
-- [Config Screen — Height sub-panel](config-ui.md#height-config-sub-panel)
+- [Config Screen — Height Config section](config-ui.md#3-height-config-section)
 - [Reference — Height messages](reference.md#height-mode)
 - [Shoreline Presets — Height restrictions](shoreline.md#height-restrictions)

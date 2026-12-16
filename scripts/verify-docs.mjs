@@ -97,27 +97,18 @@ function checkKeyBindingDocs() {
   }
 }
 
-/** Geometry sub-panels: doc must not list UI controls absent from Java source. */
+/** Sidebar geometry controls: verify BrushShapeSection and config-ui docs stay aligned. */
 function checkGeometrySubPanels() {
-  const subPanelDir = join(MOD_SOURCE, 'src/main/java/com/pushdozer/ui/panels/brushgeometry');
-  if (!existsSync(subPanelDir)) {
-    warnings.push('Mod geometry sub-panels not found — skipping UI checks');
+  const src = readModFile('src/main/java/com/pushdozer/ui/sidebar/BrushShapeSection.java');
+  if (!src) {
+    warnings.push('Mod BrushShapeSection.java not found — skipping geometry UI checks');
     return;
   }
 
-  const expected = {
-    TetrahedronSubPanel: { sliders: ['edgeLength'], forbiddenInDoc: /正四面体[^\n]*高度|tetrahedron[^\n]*height/i },
-    SphereSubPanel: { sliders: ['radius'] },
-    OctahedronSubPanel: { sliders: ['radius'] },
-  };
-
-  for (const [panel, rules] of Object.entries(expected)) {
-    const src = readModFile(`src/main/java/com/pushdozer/ui/panels/brushgeometry/${panel}.java`);
-    if (!src) continue;
-    const sliderCount = (src.match(/addSlider\(/g) || []).length;
-    if (rules.sliders && sliderCount !== rules.sliders.length) {
-      warnings.push(`${panel}: expected ${rules.sliders.length} slider(s), found ${sliderCount} in source`);
-    }
+  const tetraCase = src.match(/case TETRAHEDRON ->[\s\S]*?case TRIANGULAR_PRISM ->/)?.[0] ?? '';
+  const tetraSliderCount = (tetraCase.match(/addBrushSlider\(/g) || []).length;
+  if (tetraSliderCount !== 1) {
+    warnings.push(`BrushShapeSection TETRAHEDRON: expected 1 slider, found ${tetraSliderCount} in source`);
   }
 
   const configUiFiles = [
@@ -199,18 +190,19 @@ function checkExactConstants() {
   }
 }
 
-/** Surface roughen UI slider ranges must match SurfaceRoughenConfigPanel.java */
+/** Surface roughen UI slider ranges must match WorkModeSection.java */
 function checkSurfaceRoughenPanel() {
-  const src = readModFile('src/main/java/com/pushdozer/ui/panels/workmode/SurfaceRoughenConfigPanel.java');
+  const src = readModFile('src/main/java/com/pushdozer/ui/sidebar/WorkModeSection.java');
   if (!src) return;
 
-  const persistence = src.match(/createPersistenceSlider[\s\S]*?pMin = ([\d.]+)f, pMax = ([\d.]+)f/);
+  const persistence = src.match(/float pMin = ([\d.]+)f;\s*float pMax = ([\d.]+)f;/);
   if (!persistence) {
-    warnings.push('Could not parse noise persistence range from SurfaceRoughenConfigPanel');
+    warnings.push('Could not parse noise persistence range from WorkModeSection');
     return;
   }
   const [, pMin, pMax] = persistence;
   const uiRange = `${pMin}–${pMax}`;
+  const uiRangeFixed = `${Number(pMin).toFixed(2)}–${Number(pMax).toFixed(2)}`;
 
   const configUiFiles = [
     join(DOCS, 'zh', 'config-ui.md'),
@@ -226,7 +218,7 @@ function checkSurfaceRoughenPanel() {
       if (/0\.05[–-]0\.95/.test(rangeCol)) {
         errors.push(`${relative(ROOT, file)}: noise persistence UI range should be ${uiRange}, not 0.05–0.95`);
       }
-      if (!rangeCol.includes(uiRange)) {
+      if (!rangeCol.includes(uiRange) && !rangeCol.includes(uiRangeFixed)) {
         warnings.push(`${relative(ROOT, file)}: expected noise persistence UI range ${uiRange} in table row`);
       }
     }
@@ -238,6 +230,43 @@ function checkSurfaceRoughenPanel() {
     const content = readFileSync(file, 'utf8');
     if (/0\.05[–-]0\.95/.test(content)) {
       errors.push(`${relative(ROOT, file)}: tuning persistence range should match UI (${uiRange})`);
+    }
+  }
+}
+
+/** Verify all WorkMode enums, Minecraft version, and server config are documented. */
+function checkWorkModesAndServerConfig() {
+  const cfgSrc = readModFile('src/main/java/com/pushdozer/config/PushdozerConfig.java');
+  const gradle = readModFile('gradle.properties');
+  const serverCfg = readModFile('src/main/java/com/pushdozer/config/PushdozerServerConfig.java');
+  if (!cfgSrc || !gradle) return;
+
+  const mcVersion = gradle.match(/^minecraft_version=(.+)$/m)?.[1]?.trim();
+  if (mcVersion) {
+    for (const r of [join(DOCS, 'zh', 'README.md'), join(DOCS, 'en', 'README.md')]) {
+      if (!readFileSync(r, 'utf8').includes(mcVersion)) {
+        errors.push(`${relative(ROOT, r)} must mention Minecraft version ${mcVersion}`);
+      }
+    }
+  }
+
+  const enumBody = cfgSrc.match(/public enum WorkMode \{([\s\S]*?);/)?.[1] ?? '';
+  const modes = [...enumBody.matchAll(/\b([A-Z][A-Z0-9_]+)\s*\(/g)].map((m) => m[1]);
+  for (const file of [join(DOCS, 'zh', 'configuration.md'), join(DOCS, 'en', 'configuration.md')]) {
+    const content = readFileSync(file, 'utf8');
+    for (const mode of modes) {
+      if (!content.includes(`\`${mode}\``)) {
+        errors.push(`${relative(ROOT, file)} missing WorkMode enum \`${mode}\``);
+      }
+    }
+  }
+
+  if (serverCfg) {
+    for (const file of [join(DOCS, 'zh', 'multiplayer.md'), join(DOCS, 'en', 'multiplayer.md')]) {
+      const content = readFileSync(file, 'utf8');
+      if (!content.includes('pushdozer_server.json') || !content.includes('/pushdozer reload')) {
+        errors.push(`${relative(ROOT, file)} must document pushdozer_server.json and /pushdozer reload`);
+      }
     }
   }
 }
@@ -262,6 +291,7 @@ checkKeyBindingDocs();
 checkGeometrySubPanels();
 checkSurfaceRoughenPanel();
 checkExactConstants();
+checkWorkModesAndServerConfig();
 checkKeyBindingsSource();
 
 if (warnings.length) {

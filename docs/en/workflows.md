@@ -187,12 +187,52 @@ Ensure ground is grass/dirt or other growable surface.
 
 ---
 
-## 14. Undo a Mistake
+## 14. Slope-Based Mountain Painting (Grass on Flats, Stone on Cliffs)
+
+**Goal**: Automatically layer grass on gentle slopes and exposed rock on steep cliffs.
+
+| Step | Action |
+|------|--------|
+| 1 | **Surface Convert** mode |
+| 2 | Set Stone 70% + Cobblestone/Andesite 30%, Distribution **Natural patches** |
+| 3 | Set **Slope Filter** → **Steep Only**, **Slope Angle** 35°–45° |
+| 4 | Sweep a large sphere brush over the mountain to paint cliffs with stone |
+| 5 | Switch blocks to Grass Block + Moss Block, set **Slope Filter** → **Flat Only**, and sweep the tops and gentle slopes |
+
+---
+
+## 15. Flood a Lake or Drain an Area
+
+**Goal**: Fill a basin to an exact waterline or dry an underwater build site.
+
+| Step | Action |
+|------|--------|
+| 1 | **Fluid Fill/Drain** mode |
+| 2 | **Fill**: pick **Fill** + **Water**; set **Custom Height** (e.g. Y=62) with **Elevation Grid** on to verify the waterline |
+| 3 | Right-click (or hold-drag) across the basin with a large Box or Sphere |
+| 4 | **Drain**: switch to **Drain** + **Water** to clear water, bubble columns, and waterlogged states in one pass |
+
+---
+
+## 16. Build a Mountain Road (Two-Point Ramp)
+
+**Goal**: Carve a smooth graded ramp between a valley floor and a hilltop.
+
+| Step | Action |
+|------|--------|
+| 1 | **Two-Point Ramp** mode |
+| 2 | Set **Ramp Width** 5, **Edge Blend** 2–3, **Clearance** 4–5, and **Adaptive Biome** or **Specific Block** (e.g. Cobblestone) |
+| 3 | Aim at the start point and **right-click once** (action bar confirms coordinates) |
+| 4 | Move to the end point (horizontal distance ≤ 128 blocks) and **right-click again**; **Sneak + right-click** to reset a misplaced start point |
+
+---
+
+## 17. Undo a Mistake
 
 | Step | Action |
 |------|--------|
 | 1 | Hold Pushdozer |
-| 2 | `Ctrl+Z` (up to 30 steps) |
+| 2 | `Ctrl+Z` (up to 30 steps; a continuous right-click drag merges into a single undo step) |
 | 3 | If conflict message, wait for region to finish |
 
 ---
@@ -200,6 +240,7 @@ Ensure ground is grass/dirt or other growable surface.
 ## Combo Tips
 
 - **Lock height + Box + Excavate**: Precise horizontal cut
-- **Surface Convert patches + small brush + overlap**: Seamless material borders
+- **Bottom/Top brush anchor + `Ctrl+Scroll`**: Build cleanly upward from ground or dig cleanly downward
+- **Surface Convert Slope Filter + Patches**: Two-pass natural grass-and-cliff layering
 - **Adaptive smooth → Surface roughen**: Level first, then add detail
-- **Place fill → Surface convert**: Unified base, then swap materials
+- **Two-Point Ramp → Surface Convert**: Connect slopes first, then blend road edges

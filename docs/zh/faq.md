@@ -6,9 +6,9 @@
 
 请检查：
 
-1. Fabric API 是否已正确安装且版本匹配 1.21.11
-2. Fabric Loader 版本是否 ≥ 0.18.2
-3. Java 版本是否为 21
+1. Fabric API 是否已正确安装且版本匹配 1.21.10
+2. Fabric Loader 版本是否 ≥ 0.19.5
+3. Java 版本是否为 21+
 4. 是否有其他模组冲突
 
 ### 工具不显示在物品栏中
@@ -92,7 +92,8 @@
 
 ### 配置文件在哪里？
 
-`config/pushdozer_config.json`（文件名始终为此；旧版扁平 JSON 结构会在加载时自动迁移）
+- 客户端/玩家配置：`config/pushdozer_config.json`（文件名始终为此；旧版扁平 JSON 结构会在加载时自动迁移）
+- 多人服务端管理员配置：`config/pushdozer_server.json`（可用 `/pushdozer reload` 热重载）
 
 ### 可以直接编辑 JSON 吗？
 
@@ -112,4 +113,4 @@
 
 ### 所有人都能使用推土机吗？
 
-是的，Pushdozer 默认对所有玩家开放。服务器管理员可通过区域保护插件限制特定区域。
+默认对所有玩家开放，但服务器管理员现在可以直接编辑 `config/pushdozer_server.json` 来限制最低 OP 等级、强制创造模式、启用玩家白名单、限制最大笔刷半径、设置操作冷却或禁用特定工作模式，并执行 `/pushdozer reload` 即时生效。详见 [多人游戏](multiplayer.md)。

@@ -1,180 +1,201 @@
 # Configuration Screen Reference
 
-Press `K` to open the **Pushdozer Configuration** screen while holding the Pushdozer in your **main hand or offhand**. Also available via **ModMenu** (optional [ModMenu](https://modrinth.com/mod/modmenu) mod; no tool required).
+Press `K` to open the **Pushdozer Configuration** sidebar while holding the Pushdozer in your **main hand or offhand**. Also available via **ModMenu** (optional [ModMenu](https://modrinth.com/mod/modmenu) ≥ 16.0.1; works without holding the tool from the title screen, while in-world access requires holding the tool in either hand).
 
 ### ModMenu Entry
 
 1. Main menu → **Mods**
-2. Find **Pushdozer** → click config button
-3. Same screen as the `K` key
+2. Find **Pushdozer** → click the config button
+3. Opens the same left-docked configuration sidebar as `K`
 
 ---
 
-## Main Screen Layout
+## Sidebar Layout
 
-The main panel is fixed on the left side of the screen:
+The configuration screen docks to the left edge of the screen (**does not pause the game or blur the 3D world**), keeping the center viewport clear so you can inspect the live brush preview as you adjust parameters. When content exceeds the window height, scroll with the mouse wheel or the sidebar scrollbar.
 
-| # | Control | Action | Description |
-|---|---------|--------|-------------|
-| 1 | **Brush Shape** dropdown | Click to expand | Select one of 8 geometries |
-| 2 | **Config** (next to brush) | Click | Open size sub-panel for current geometry |
-| 3 | **Work Mode** dropdown | Click to expand | Select one of 8 work modes |
-| 4 | **Config** (next to mode) | Click | Open mode-specific settings sub-panel |
-| 5 | **Display Mode** button | Click to cycle | Switch preview mode; also bound to `V` |
-| 6 | **Max Operation Distance** slider | Drag | 1–99, default 20; also `↑`/`↓` keys |
-| 7 | **Height Config** button | Click | Open height mode sub-panel |
-| 8 | **Save and Close** button | Click | Save to local file and sync to server |
+Five scrollable sections from top to bottom plus a pinned footer:
 
-> Switching work mode or geometry shows a brief action-bar toast.
+| # | Section | Interaction | Description |
+|---|---------|-------------|-------------|
+| 1 | **Work Mode** | Opens a 2-column flyout to the right | Pick one of 10 work modes; all parameters for the active mode appear **inline** below |
+| 2 | **Brush Shape** | Opens a 2-column flyout to the right | Pick one of 8 geometries; inline dimension sliders (1–64) and **Brush Anchor** (Center / Bottom / Top) appear below |
+| 3 | **Height Config** | Opens a 2-column flyout to the right | Pick one of 4 height modes; inline custom Y slider or re-lock button plus **Elevation Grid** toggle |
+| 4 | **Display Mode** | Inline 2×2 radio grid | One-click preview toggle: None / Wireframe / Point Cloud / Surface (also `V`) |
+| 5 | **Maximum Operation Distance** | Inline slider + toggle | Max distance slider (1–99, default 20; `↑`/`↓` also works while open) and **Status HUD** toggle |
+| Footer | **Save and Close** | Pinned to sidebar bottom | Saves locally and syncs to the server |
 
----
-
-## Brush Shape Selection Panel
-
-Click the **Brush Shape** button to open a centered panel listing all 8 geometries. Click one to select and close.
-
-The `U` key cycles in this order:
-
-**Sphere → Box → Octahedron → Cylinder → Cone → Ellipsoid → Tetrahedron → Triangular Prism**
+> **Closing**: Pressing `Esc` closes an open flyout first, then closes the sidebar. Pressing `K` again after 150 ms also closes the sidebar. Closing always saves the configuration.
 
 ---
 
-## Geometry Config Sub-panels
+## 1. Work Mode Section
 
-Each geometry has its own sub-panel. All sliders range from **1–64**:
+Click the **Work Mode** trigger button to open the 2-column flyout to the right. The `G` key cycles all **10 modes** in order:
 
-| Geometry | Sliders | Config Fields |
-|----------|---------|---------------|
-| Sphere | Radius | `sphereRadius` |
-| Box | Length, width, height | `length`, `width`, `boxHeight` |
-| Octahedron | Radius | `octahedronRadius` |
-| Cylinder | Radius, height | `cylinderRadius`, `cylinderHeight` |
-| Cone | Radius, height | `coneRadius`, `coneHeight` |
-| Ellipsoid | Length, width, height | `length`, `width`, `ellipsoidHeight` |
-| Tetrahedron | Edge length | `tetrahedronEdgeLength` |
-| Triangular Prism | Side length, height | `triangularPrismSideLength`, `triangularPrismHeight` |
+**Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp**
 
-The **Done** button at the bottom saves and closes.
+> Legacy standalone Smooth Raise, Smooth Lower, and Adaptive Smooth are merged into **Smooth** mode variants; old configs migrate automatically.
 
----
-
-## Work Mode Selection Panel
-
-Click the **Work Mode** button to open a centered panel. The `G` key cycles in this order:
-
-**Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process**
-
-> Legacy standalone Smooth Raise, Smooth Lower, and Adaptive Smooth are merged into **Smooth** mode variants.
-
----
-
-## Mode Config Sub-panel Controls
-
-### Excavate
+### Excavate Mode
 
 | Control | Description |
 |---------|-------------|
-| **Select blocks to destroy** | Opens multi-select block screen (see [Selection Screens](selection-screens.md)) |
-| **Done** | Save and close |
+| **Select Blocks to Destroy** | Opens multi-select block screen (see [Selection Screens](selection-screens.md)) |
 
-### Place
+### Place Mode
 
 | Control | Description |
 |---------|-------------|
-| **☑ Adaptive Biome** | Single-select: auto-pick blocks by biome |
-| **☑ Natural Block: [name]** | Single-select: open terrain block picker |
-| **Done** | Save and close |
+| **Adaptive Biome / Specific Block** | Side-by-side radio buttons (selected item shows ☑ and highlight border) |
+| Block icon + **[Block Name]** | Shown only when **Specific Block** is active; opens the terrain block picker |
 
 ### Smooth
 
 | Control | Description |
 |---------|-------------|
-| **☑ Standard Smooth** | Four variant radio buttons (hover for tooltips) |
-| **☑ Adaptive Smooth** | |
-| **☑ Raise** | |
-| **☑ Lower** | |
-| **Strength slider** | 0.1–1.0; label varies by variant: Standard/Adaptive → Smooth Strength; Raise → Raise Depth; Lower → Lower Depth |
-| **Done** | Save and close |
+| **Standard Smooth / Adaptive Smooth / Smooth Raise / Smooth Lower** | 2×2 radio grid (hover for algorithm tooltips) |
+| **Strength slider** | 10%–100% (0.1–1.0); label adapts by variant: Standard/Adaptive → Smooth Strength; Raise → Raise Strength; Lower → Lower Strength |
 
 ### Surface Roughen
 
 | Control | Range | Description |
 |---------|-------|-------------|
-| **Roughness Strength** slider | 0.1–2.0 | Peak noise amplitude |
-| **Smoothing Intensity** slider | 0–1 | Pre-noise smooth baseline |
-| **Auto Scale** toggle | On/Off | Default on; hides advanced params when on |
-| **Noise Frequency** slider | 0.01–0.15 | Visible only when Auto Scale is off |
-| **Noise Persistence** slider | 0.1–0.9 | Same (UI slider range; JSON edits are clamped to 0.05–0.95) |
+| **Roughness Strength** slider | 0.10–2.00 | Peak noise amplitude (1.0 ≈ ±5 blocks before material modifiers) |
+| **Base Smoothing** slider | 0.00–1.00 | Pre-noise blend toward a smoothed baseline |
+| **Auto Noise Params** toggle | On / Off | Default on; turn off to reveal the 3 advanced noise sliders below |
+| **Noise Frequency** slider | 0.010–0.150 | Visible only when Auto Noise Params is off |
+| **Noise Persistence** slider | 0.10–0.90 | Same (UI slider range; manual JSON edits clamp to 0.05–0.95) |
 | **Noise Octaves** slider | 1–6 | Same |
-| **Reset** button | — | Restore all defaults |
-| **Done** | — | Save and close |
+| **Reset** button | — | Restores all Surface Roughen parameters to defaults |
 
 ### Surface Convert
 
 | Control | Description |
 |---------|-------------|
-| Block rows (up to 5) | Each row: icon + percentage slider + delete; click icon to change block |
-| **Distribution** cycle button | Natural Patches / Random Scatter |
-| **Allow Artificial Surfaces** toggle | On/Off |
-| **Add Block** | Opens terrain block picker (when fewer than 5 blocks; hidden at 5) |
-| **Normalize** | Evenly distributes percentages (when 2+ blocks; at 5 blocks, side-by-side with **Done**) |
-| **Done** | Save and close |
+| Block rows (up to 5) | Each row: block icon (hover for name) + remove button `×` (when 2+ blocks) + percentage slider (auto-rebalances to 100%) |
+| **Distribution** cycle button | Natural patches / Random scatter |
+| **Slope Filter** cycle button | All Slopes / Flat Only / Steep Only |
+| **Slope Angle** slider | 10°–80° (default 35°; shown when Slope Filter is not All Slopes) |
+| **Allow artificial surfaces** toggle | On / Off (containers and block entities always stay protected) |
+| **Add Block** / **Split Evenly** | 1 block shows Add Block; 2–4 blocks show both side by side; 5 blocks shows Split Evenly only |
 
 ### Bone Meal
 
 | Control | Description |
 |---------|-------------|
 | Info label | "Bone meal mode does not require configuration for now" |
-| **Done** | Save and close |
 
 ### Batch Plant
 
 | Control | Description |
 |---------|-------------|
-| **Plant Type** cycle button | Trees / Flowers / Grass / Custom (Grass has no extra options) |
+| **Plant Type** cycle button | Trees / Flowers / Grass / Custom (Grass has no extra controls) |
 | **Tree Species** cycle button | Shown for Trees: Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Biome Adaptive |
-| **Flower Group** cycle button | Shown for Flowers: Plains, Forest, All, Biome Adaptive |
-| **Select Plant Types** button | Shown for Custom; opens plant multi-select |
-| **Plant Density** slider | 10–100% (slider shows 0–100%; values below 10% are clamped on save) |
-| **Cluster Scale** slider | Higher = more scattered, lower = more clustered |
-| **Done** | Save and close |
+| **Flower Group** cycle button | Shown for Flowers: Plains Flowers, Forest Flowers, All Flowers, Biome Adaptive |
+| **Select Plant Types** button | Shown for Custom; opens multi-select plant screen |
+| **Plant Density** slider | 10–100% (slider shows 0–100%; values below 10% clamp on save) |
+| **Cluster Size** slider | 0–100%, controls how tightly plants cluster |
 
-### Shoreline Process
+### Shoreline Material Transition
 
 | Control | Description |
 |---------|-------------|
 | **Shoreline Type** cycle button | Beach / Embankment / Adaptive / Muddy / Rocky / Custom |
 | **Shoreline Width** slider | 1–10 blocks |
 | **Enable Plant Vegetation** toggle | Shown for non-Custom types |
-| **Select Blocks / Select Plants** buttons | Shown for Custom type only, side by side |
-| **Vegetation Density** slider | 0–100%; always shown for Custom; shown when vegetation enabled otherwise |
-| **Operate Above Height** checkbox | Requires non–No Limit height mode |
-| **Operate Below Height** checkbox | Same; mutually exclusive with Above |
-| **Done** | Save and close |
+| **Select Blocks / Select Plants** buttons | Shown side by side for Custom type only |
+| **Vegetation Density** slider | 0–100%; always shown for Custom, or when vegetation is enabled |
+| **Operate Above Height / Operate Below Height** checkboxes | Mutually exclusive; requires a non–No Limit height mode (disabled with tooltip otherwise) |
 
----
-
-## Height Config Sub-panel
+### Fluid Fill/Drain
 
 | Control | Description |
 |---------|-------------|
-| **Follow Player Height** | Single-select |
-| **Lock to Player Height** | Single-select: captures current foot Y |
-| **No Height Limit** | Single-select: default |
-| **Custom Height** | Single-select + slider (Y = −64 to 320) |
+| **Fill / Drain** | Side-by-side radio buttons |
+| **Water / Lava** | Side-by-side radio buttons |
+| Info label | "Surface Y follows Height Config (or aim Y)" |
+
+### Two-Point Ramp
+
+| Control | Range | Description |
+|---------|-------|-------------|
+| **Ramp Width** slider | 1–25 blocks | Flat core width of the ramp or path (default 5) |
+| **Edge Blend** slider | 0–8 blocks | Cosine-blended side transition width into surrounding terrain (default 2) |
+| **Clearance** slider | 0–12 blocks | Headroom height carved clear above the ramp surface (default 4) |
+| **Adaptive Biome / Specific Block** | Radio | Choose surface material for the ramp core |
+| Block icon + **[Block Name]** | — | Shown when Specific Block is active (default Cobblestone); opens terrain block picker |
+| Info label | — | "Right-click A -> B; Sneak+click to reset" |
+
+---
+
+## 2. Brush Shape Section
+
+Click the **Brush Shape** trigger button to open the 2-column flyout. The `U` key cycles all **8 geometries**:
+
+**Sphere → Box → Octahedron → Cylinder → Cone → Ellipsoid → Tetrahedron → Triangular Prism**
+
+### Inline Geometry Dimension Sliders (all 1–64)
+
+| Geometry | Inline Sliders | Config Fields |
+|----------|----------------|---------------|
+| Sphere | Radius | `sphereRadius` |
+| Box | Length, Width, Height | `length`, `width`, `boxHeight` |
+| Octahedron | Radius | `octahedronRadius` |
+| Cylinder | Radius, Height | `cylinderRadius`, `cylinderHeight` |
+| Cone | Radius, Height | `coneRadius`, `coneHeight` |
+| Ellipsoid | X Radius, Z Radius, Y Radius | `length`, `width`, `ellipsoidHeight` |
+| Tetrahedron | Edge Length | `tetrahedronEdgeLength` |
+| Triangular Prism | Side Length, Height | `triangularPrismSideLength`, `triangularPrismHeight` |
+
+### Brush Anchor (3-way selector)
+
+Directly below the dimension sliders, choose how the brush aligns vertically relative to the aimed block:
+
+| Anchor | Enum | Description |
+|--------|------|-------------|
+| **Center** | `CENTER` | Default; brush centered on the aimed block |
+| **Bottom** | `BOTTOM` | Brush bottom sits on the aimed Y (great for building up from ground) |
+| **Top** | `TOP` | Brush top aligns with the aimed Y (great for digging down) |
+
+---
+
+## 3. Height Config Section
+
+Click the height trigger button to open the 2-column flyout:
+
+| Mode | Inline Controls |
+|------|-----------------|
+| **No Height Limit** | None |
+| **Follow Player** | **Elevation Grid** toggle |
+| **Lock Current Y** | Trigger shows `(Y=xxx)`; inline **Lock Current Y** re-lock button + **Elevation Grid** toggle |
+| **Custom Height** | **Height slider** (Y = −64 to 320) + **Elevation Grid** toggle |
 
 Switching height mode shows an action-bar toast.
 
 ---
 
-## Save Behavior
+## 4. Display Mode Section
 
-| Action | Behavior |
-|--------|----------|
-| Main **Save and Close** | Writes `pushdozer_config.json` and syncs to server |
-| Most mode sub-panel **Done** | Writes file immediately and shows “saved” toast |
-| **Batch Plant** sub-panel **Done** | Closes sub-panel only (sliders/type update in-memory config in real time, no separate file write) |
-| **Shoreline Process** sub-panel **Done** | Writes file (no separate success toast) |
+Inline **2×2 radio grid** for instant one-click preview switching (selected item highlighted with ☑ and gold border):
 
-- In multiplayer, config syncs to the server via `ConfigSyncPayload` (your copy only)
-- Config is **not** broadcast to other players
+- **None** / **Wireframe** / **Point Cloud** / **Surface**
+
+Changes take effect and save immediately with an action-bar toast.
+
+---
+
+## 5. Maximum Operation Distance & Status HUD Section
+
+| Control | Range / Options | Description |
+|---------|-----------------|-------------|
+| **Maximum Operation Distance** slider | 1–99 (default 20) | Drag or press `↑`/`↓` while the sidebar is open |
+| **Status HUD** toggle | On / Off (default On) | Toggles the compact bottom-left status HUD while holding Pushdozer |
+
+---
+
+## Save & Sync Behavior
+
+- **Discrete controls** (mode, brush shape, anchor, height mode, display mode, toggles, reset, picker confirmation): write immediately to `config/pushdozer_config.json` and sync to the server.
+- **Sliders**: update in-memory config and live 3D brush preview immediately; written to disk and synced when clicking **Save and Close** or closing via `Esc` / `K`.
+- In multiplayer, config syncs to your own server-side copy via `ConfigSyncPayload` and is **never broadcast to other players**.

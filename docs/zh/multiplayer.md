@@ -28,11 +28,17 @@ flowchart LR
 - 大操作使用批处理队列，每批最多 500 方块，100ms 延迟
 - 撤销/重做操作同样同步到所有客户端
 
-### 权限（已在代码中确认）
+### 权限与服务端限制（内置 `pushdozer_server.json`）
 
-- **默认所有玩家可用**——服务端仅校验笔刷尺寸参数是否在 1–64 范围内（见 `OperationPermissions`）
-- 小操作（≤50 方块）立即同步；更大操作分批发送（每批 ≤500 方块，100ms 间隔）
-- 撤销历史：每名玩家每维度 30 步，冷却 300 ms
+- 单人世界直接放行；多人服务器通过 **`config/pushdozer_server.json`** 内置权限与风控校验（见 `OperationPermissions`）：
+  - **笔刷尺寸上限**（`maxBrushRadius`，1–64，默认 64）
+  - **最低 OP 权限等级**（`minPermissionLevel`，0–4，默认 0）
+  - **强制创造模式**（`requireCreativeMode`，默认 `false`）
+  - **单玩家操作冷却**（`operationCooldownMs`，0–60000 ms，默认 0）
+  - **玩家白名单**（`whitelistEnabled` + `allowedPlayers`，支持玩家名或 UUID，OP ≥ 2 自动豁免）
+  - **禁用特定工作模式**（`disabledWorkModes`，按枚举名如 `"FLUID_FILL"`、`"RAMP_PATH"` 禁用）
+- 小操作（≤50 方块）立即同步；更大操作分批发送（每批 ≤500 方块，100ms 间隔）；>512 方块的编辑跨 tick 调度（每 tick ≤1024 格）
+- 撤销历史：每名玩家每维度 30 步，冷却 300 ms；按住右键连续涂抹自动合并为单步撤销
 
 ### 区域保护与插件（未经官方测试）
 
@@ -90,27 +96,33 @@ flowchart LR
 
 ## 专用服务器安装
 
-1. 在服务端 `mods` 文件夹安装 **Fabric Loader**、**Fabric API** 和 **Pushdozer**
+1. 在服务端 `mods` 文件夹安装 **Fabric Loader（≥ 0.19.5）**、**Fabric API** 和 **Pushdozer**
 2. 客户端也需安装相同版本的 Pushdozer 和 Fabric API
-3. 无需额外配置文件；服务端随世界启动自动加载
+3. 首次启动会自动生成 `config/pushdozer_server.json`（默认配置开箱即用，对所有玩家开放、笔刷上限 64）
 4. 每名玩家连接后使用自己的本地配置，右键操作在服务端执行
 
 > 客户端未安装 Pushdozer 的玩家无法获得工具，也不影响其他玩家使用。
 
 ## 服务器管理员
 
-Pushdozer 无需额外服务端配置即可运行。
+### 内置服务端配置与热重载命令
 
-### 玩家向建议
+编辑 `config/pushdozer_server.json` 可控制多人建筑服的安全限制（完整字段见 [配置说明 · 服务端管理员配置](configuration.md#服务端管理员配置pushdozer_serverjson)），修改后无需重启服务器，直接执行：
 
-1. 通过区域保护插件限制特定区域的方块修改（需服主自行配置与测试）
-2. 监控服务器日志中的 Pushdozer 操作记录
+```
+/pushdozer reload
+```
 
-### 开发者 / 扩展点（非内置功能）
+> 需 OP 权限等级 ≥ 2，重载后会回显当前生效的最大笔刷半径、最低权限等级与冷却时间。
 
-以下为源码中的 **可扩展接口**，并非开箱即用：
+### 其他建议
 
-- 扩展 `OperationPermissions` 集成 LuckPerms 等权限系统
-- 自定义批处理与网络同步策略
+1. 如需限制特定区域的方块修改，可搭配区域保护插件（需服主自行配置与测试）
+2. 监控服务器日志中的 Pushdozer 操作与拒绝记录
+
+### 开发者 / 扩展点
+
+- 可进一步扩展 `OperationPermissions` 集成 LuckPerms 等细粒度权限节点
+- 可自定义批处理与网络同步策略
 
 详细技术文档参见模组仓库中的 [MULTIPLAYER_SUPPORT.md](https://github.com/Theopote/Pushdozer_Mod/blob/main/docs/MULTIPLAYER_SUPPORT.md)。注意：该文档部分数值可能滞后于当前代码，**以源码为准**（当前笔刷上限为 64，非 100）。

@@ -6,9 +6,9 @@
 
 Check:
 
-1. Fabric API is installed and matches 1.21.11
-2. Fabric Loader version is ≥ 0.18.2
-3. Java version is 21
+1. Fabric API is installed and matches 1.21.10
+2. Fabric Loader version is ≥ 0.19.5
+3. Java version is 21+
 4. No mod conflicts
 
 ### Tool doesn't appear in the item list
@@ -92,7 +92,8 @@ See the [Glossary](glossary.md). For every config screen control, see [Config Sc
 
 ### Where is the config file?
 
-`config/pushdozer_config.json` (filename is always this; legacy flat JSON structures are auto-migrated on load)
+- Client/player config: `config/pushdozer_config.json` (legacy flat JSON structures auto-migrate on load)
+- Dedicated server admin config: `config/pushdozer_server.json` (hot-reloadable via `/pushdozer reload`)
 
 ### Can I edit the JSON directly?
 
@@ -112,4 +113,4 @@ No. Your config is synced to the **server** for your own operations, but is **no
 
 ### Can everyone use the Pushdozer?
 
-Yes, Pushdozer is open to all players by default. Server admins can restrict areas via protection plugins.
+Open to all players by default, and server admins can now configure `config/pushdozer_server.json` to enforce a minimum OP level, require Creative mode, enable a player whitelist, cap brush size, add per-player cooldowns, or disable specific work modes—then run `/pushdozer reload`. See [Multiplayer](multiplayer.md).

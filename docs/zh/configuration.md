@@ -6,12 +6,12 @@
 
 | 项目 | 值 |
 |------|-----|
-| 路径 | `.minecraft/config/pushdozer_config.json` |
-| 格式 | JSON，嵌套结构（`brush` / `surface` / `planting` / `shoreline` / `preview`） |
+| 路径 | `.minecraft/config/pushdozer_config.json`（客户端/玩家）；`config/pushdozer_server.json`（服务端管理员） |
+| 格式 | JSON，嵌套结构（`brush` / `surface` / `planting` / `shoreline` / `preview` / `fluid` / `ramp`） |
 
 ## 配置结构
 
-配置文件分为 5 个主要部分。以下为 **结构示意**（含 `{ ... }` 占位符），**不可直接复制粘贴**：
+客户端配置文件分为 **7 个**主要部分。以下为 **结构示意**（含 `{ ... }` 占位符），**不可直接复制粘贴**：
 
 ```json
 {
@@ -20,7 +20,9 @@
   "surface": { "...": "见下方完整示例" },
   "planting": { "...": "见下方完整示例" },
   "shoreline": { "...": "见下方完整示例" },
-  "preview": { "...": "见下方完整示例" }
+  "preview": { "...": "见下方完整示例" },
+  "fluid": { "...": "见下方完整示例" },
+  "ramp": { "...": "见下方完整示例" }
 }
 ```
 
@@ -36,6 +38,7 @@
     "ignoredBlockIds": [],
     "shape": "Box",
     "geometryType": "BOX",
+    "brushAnchor": "CENTER",
     "radius": 5,
     "length": 5,
     "width": 5,
@@ -74,7 +77,9 @@
     ],
     "convertArtificialSurfaces": false,
     "surfaceConvertDistribution": "PATCHY",
-    "surfaceConvertMaxBelowSurfaceDepth": 3
+    "surfaceConvertMaxBelowSurfaceDepth": 3,
+    "surfaceConvertSlopeFilter": "ALL",
+    "surfaceConvertSlopeAngle": 35
   },
   "planting": {
     "plantType": "TREES",
@@ -97,7 +102,20 @@
   },
   "preview": {
     "displayMode": "WIREFRAME",
-    "maxOperationDistance": 20
+    "maxOperationDistance": 20,
+    "hudEnabled": true,
+    "showElevationPlane": true
+  },
+  "fluid": {
+    "operation": "FILL",
+    "fluidType": "WATER"
+  },
+  "ramp": {
+    "width": 5,
+    "softEdge": 2,
+    "clearanceHeight": 4,
+    "surfaceMode": "ADAPTIVE_BIOME",
+    "surfaceBlockId": "minecraft:cobblestone"
   }
 }
 ```
@@ -115,13 +133,16 @@
 | `SURFACE_CONVERT` | 表层转换 |
 | `BONE_MEAL` | 撒骨粉 |
 | `BATCH_PLANT` | 批量种植 |
-| `SHORELINE_PROCESS` | 水岸处理 |
+| `SHORELINE_PROCESS` | 水岸材质过渡 |
+| `FLUID_FILL` | 注水/抽水 |
+| `RAMP_PATH` | 两点坡道 |
 
 ### brush — 笔刷与标高
 
 | 字段 | 说明 | 默认值 |
 |------|------|--------|
 | `geometryType` | 几何体类型 | `BOX` |
+| `brushAnchor` | 笔刷垂直锚点（`CENTER` / `BOTTOM` / `TOP`） | `CENTER` |
 | `radius` / `length` / `width` / `height` 等 | 各几何体尺寸参数 | `5` |
 | `heightMode` | 标高模式 | `NO_LIMIT` |
 | `lockedHeight` | 锁定/自定义标高值 | `0` |
@@ -149,7 +170,9 @@
 | `surfaceConvertBlocks` | 表层转换方块列表及占比 | 草方块 100% |
 | `surfaceConvertDistribution` | 分布模式 | `PATCHY`（自然斑块） |
 | `convertArtificialSurfaces` | 允许转换人工方块 | `false` |
-| `surfaceConvertMaxBelowSurfaceDepth` | 地表以下转换深度 | `3` |
+| `surfaceConvertMaxBelowSurfaceDepth` | 地表以下转换深度（−1 至 16，仅 JSON 可调） | `3` |
+| `surfaceConvertSlopeFilter` | 坡度过滤（`ALL` / `FLAT_ONLY` / `STEEP_ONLY`） | `ALL` |
+| `surfaceConvertSlopeAngle` | 坡度阈值（10–80°） | `35` |
 
 **placeMode 可选值**：`ADAPTIVE_BIOME`、`NATURAL_BLOCK`
 
@@ -190,14 +213,71 @@
 
 **shorelineType 可选值**：`BEACH`、`EMBANKMENT`、`ADAPTIVE`、`MUDDY`、`ROCKY`、`CUSTOM`
 
-### preview — 预览与距离
+### preview — 预览、距离与 HUD
 
 | 字段 | 说明 | 默认值 |
 |------|------|--------|
 | `displayMode` | 显示模式 | `WIREFRAME` |
-| `maxOperationDistance` | 最大操作距离 | `20` |
+| `maxOperationDistance` | 最大操作距离（1–99） | `20` |
+| `hudEnabled` | 左下角状态栏 HUD 开关 | `true` |
+| `showElevationPlane` | 标高 3D 参考网格开关 | `true` |
 
 **displayMode 可选值**：`WIREFRAME`、`POINT_CLOUD`、`SURFACE`、`NONE`
+
+### fluid — 注水/抽水
+
+| 字段 | 说明 | 默认值 |
+|------|------|--------|
+| `operation` | 操作类型（`FILL` / `DRAIN`） | `FILL` |
+| `fluidType` | 流体类型（`WATER` / `LAVA`） | `WATER` |
+
+### ramp — 两点坡道
+
+| 字段 | 说明 | 默认值 |
+|------|------|--------|
+| `width` | 核心路面宽度（1–25） | `5` |
+| `softEdge` | 两侧边缘过渡宽度（0–8） | `2` |
+| `clearanceHeight` | 上方净空高度（0–12） | `4` |
+| `surfaceMode` | 核心路面材质模式（`ADAPTIVE_BIOME` / `NATURAL_BLOCK`） | `ADAPTIVE_BIOME` |
+| `surfaceBlockId` | 指定方块时的方块 ID | `minecraft:cobblestone` |
+
+---
+
+## 服务端管理员配置（`pushdozer_server.json`）
+
+多人服务器首次启动会在 `config/pushdozer_server.json` 自动生成服务端配置文件，修改后可在游戏内或控制台执行 `/pushdozer reload`（需 OP ≥ 2）即时生效：
+
+```json
+{
+  "maxBrushRadius": 64,
+  "minPermissionLevel": 0,
+  "requireCreativeMode": false,
+  "operationCooldownMs": 0,
+  "whitelistEnabled": false,
+  "allowedPlayers": [],
+  "disabledWorkModes": []
+}
+```
+
+| 字段 | 范围 / 类型 | 默认值 | 说明 |
+|------|-------------|--------|------|
+| `maxBrushRadius` | 1–64 | `64` | 多人服务器允许的最大笔刷尺寸参数 |
+| `minPermissionLevel` | 0–4 | `0` | 使用推土机所需的最低 OP 权限等级 |
+| `requireCreativeMode` | boolean | `false` | 是否强制要求处于创造模式 |
+| `operationCooldownMs` | 0–60000 (ms) | `0` | 单玩家两次操作间的冷却时间 |
+| `whitelistEnabled` | boolean | `false` | 是否启用玩家白名单（OP ≥ 2 自动豁免） |
+| `allowedPlayers` | string[] | `[]` | 允许使用的玩家名称或 UUID（不区分大小写） |
+| `disabledWorkModes` | string[] | `[]` | 禁用的工作模式枚举名（如 `"FLUID_FILL"`, `"RAMP_PATH"`） |
+
+---
+
+## 数据包标签扩展
+
+Pushdozer 在 `data/pushdozer/tags/` 下提供方块与生物群系标签，可供数据包或整合包自定义扩展：
+
+- `pushdozer:decorative`：铺设模式允许覆盖的装饰方块
+- `pushdozer:surface_convertible_source`：表层转换额外允许转换的源方块（默认空）
+- `pushdozer:surface_convert_protected`：表层转换强制保护不转换的方块（默认空）
 
 ## 旧版配置迁移
 

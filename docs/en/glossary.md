@@ -10,8 +10,9 @@ A reference of common in-game terms and concepts used in Pushdozer.
 |------|-------------|
 | **Pushdozer** | The terrain editing tool item from the Creative Tools tab; non-stackable |
 | **Brush** | The 3D volume affected by one operation, defined by geometry type and size |
-| **Work Mode** | The operation type executed on right-click; 8 modes available |
+| **Work Mode** | The operation type executed on right-click; 10 modes available |
 | **Geometry** | The 3D shape of the brush; 8 types (sphere, box, etc.) |
+| **Brush Anchor** | Vertical brush alignment relative to aimed block: Center / Bottom / Top |
 | **Height** | Vertical reference level for restricting excavate/place/shoreline layers |
 | **Operation Distance** | Max raycast reach along your look direction (1–99, default 20) |
 | **Preview** | Client-side brush indicator; does not affect actual operations |
@@ -39,6 +40,9 @@ All shortcuts (including `K`) and right-click execution work with the Pushdozer 
 | **Bone Meal** | Applies bone meal effects to plants in the brush |
 | **Batch Plant** | Batch-generates vegetation in the brush |
 | **Shoreline Process** | Blends surface materials at water edges; optional vegetation |
+| **Fluid Fill/Drain** | Fills up to a surface height with water/lava, or drains matching fluids and waterlogged states |
+| **Two-Point Ramp** | Builds a graded ramp/path from start A to end B with soft side blending and headroom clearance |
+| **Slope Filter (Slope Paint)** | Filters Surface Convert by terrain slope angle (10°–80°) for flat ground vs. steep cliffs |
 
 ---
 
@@ -90,8 +94,10 @@ All shortcuts (including `K`) and right-click execution work with the Pushdozer 
 | **Point Cloud** | Sampled surface blocks inside the brush |
 | **Surface** | Semi-transparent faces showing brush volume |
 | **None** | No preview |
-| **Config Sub-panel** | Mode/geometry-specific settings opened via the **Config** button |
-| **Done** | Sub-panel button that saves settings and closes the panel |
+| **Left Config Sidebar** | Non-blurring docked sidebar opened via `K`, with right flyout selectors and inline controls |
+| **Status HUD** | Compact bottom-left status card shown while holding Pushdozer (mode, drag dot, brush, height, distance) |
+| **3D Elevation Grid** | Amber horizontal reference grid rendered at the active elevation plane when height ≠ No Limit |
+| **Stroke Session** | Holding right-click to drag continuously; merges the whole stroke into one undo step |
 
 ---
 
@@ -110,9 +116,12 @@ All shortcuts (including `K`) and right-click execution work with the Pushdozer 
 
 | Term | Description |
 |------|-------------|
-| **pushdozer_config.json** | Path: `.minecraft/config/pushdozer_config.json` |
-| **brush** | Config section: geometry, height, breakable blocks |
-| **surface** | Config section: place, smooth, roughen, surface convert |
+| **pushdozer_config.json** | Client/player config: `.minecraft/config/pushdozer_config.json` |
+| **pushdozer_server.json** | Server admin config: `config/pushdozer_server.json` (hot-reload via `/pushdozer reload`) |
+| **brush** | Config section: geometry, anchor, height, breakable blocks |
+| **surface** | Config section: place, smooth, roughen, surface convert & slope filter |
 | **planting** | Config section: batch plant parameters |
 | **shoreline** | Config section: shoreline process parameters |
-| **preview** | Config section: display mode and operation distance |
+| **preview** | Config section: display mode, distance, HUD, and 3D elevation grid |
+| **fluid** | Config section: fluid fill/drain operation and type |
+| **ramp** | Config section: two-point ramp width, edge blend, clearance, and surface |

@@ -4,7 +4,17 @@ Pushdozer offers 8 brush geometries. Select via the **Brush Shape** button in th
 
 **Cycle order**: Sphere → Box → Octahedron → Cylinder → Cone → Ellipsoid → Tetrahedron → Triangular Prism
 
-All size sliders range from **1–64 blocks** (size parameters, not final coverage diameter). Click **Config** to open the sub-panel for the current geometry.
+All size sliders range from **1–64 blocks** (size parameters, not final coverage diameter) and appear inline in the **Brush Shape** section of the left config sidebar. While holding the tool you can also use `Ctrl + Scroll` to resize on the fly (±1; hold `Shift` for ±3).
+
+## Brush Vertical Anchor
+
+Below the dimension sliders, choose how the brush aligns vertically relative to the aimed block:
+
+| Anchor | Enum | Effect | Typical Use |
+|--------|------|--------|-------------|
+| **Center** | `CENTER` | Default; brush centered on aimed point | General editing, smoothing, planting |
+| **Bottom** | `BOTTOM` | Brush bottom sits on aimed Y | Building hills or foundations upward from ground |
+| **Top** | `TOP` | Brush top aligns with aimed Y | Excavating pits, ponds, or basements downward |
 
 ## Spatial overview (side view)
 

@@ -2,21 +2,24 @@
 
 ## Standard Workflow
 
-1. Hold the Pushdozer (main or offhand for shortcuts and right-click execution)
-2. Press `K` to open the config screen
-3. Select **Work Mode** → click **Config** for mode settings
-4. Select **Brush Shape** → click **Config** for size
-5. Set **Height Mode** (if you need flat surfaces or layered work)
-6. Confirm **Display Mode** and **Operation Distance**
-7. Click **Save and Close**
-8. Aim and **right-click** to execute
+1. Hold the Pushdozer (main or offhand for shortcuts, scroll tweaks, and right-click execution)
+2. Press `K` to open the left-docked config sidebar (no background blur, so you can watch the live 3D brush preview)
+3. Choose a **Work Mode** and tweak its parameters inline right below
+4. Choose a **Brush Shape**, size sliders, and **Brush Anchor** (Center / Bottom / Top)
+5. Set **Height Config** and the **3D Elevation Grid** if needed
+6. Confirm **Display Mode**, **Operation Distance**, and **Status HUD**
+7. Click **Save and Close** (or press `Esc` / `K`)
+8. Aim and **right-click** (or hold-drag for a continuous stroke that merges into one undo step)
+
+> **Speed tip**: Without opening the sidebar, use `Ctrl + Scroll` to resize the brush (`+Shift` for ±3) and `Alt + Scroll` to adjust distance (`+Shift` for ±5).
 
 ---
 
 ## Undo & Redo
 
-- Up to **30 steps** of independent history per player
+- Up to **30 steps** of independent history per player per dimension
 - `Ctrl+Z` undo, `Ctrl+Y` redo
+- **Stroke merging**: holding right-click and dragging merges the whole stroke into one undo step (green `●` on Status HUD)
 - Minimum 300 ms between undo/redo actions
 - Undo only affects your own history; syncs to all clients in multiplayer
 - **Tip**: Test on a small area before large operations
