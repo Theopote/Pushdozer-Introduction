@@ -40,9 +40,13 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 
 ### Custom Height (CUSTOM)
 
-- Set Y via slider (−64 to 320)
+- Set Y via slider (−64 to 320), or hold Pushdozer and press **`Shift` + Middle-click** on any block to sample its Y coordinate directly
 - Stored in `lockedHeight`
 - Best for specific building floors
+
+### Live Per-Mode Semantics
+
+The bottom of the **Height Config** sidebar section dynamically displays what the active height means for the current work mode (e.g., `excavate Y ≥ 65`, `place Y ≤ 64`, `fluid surface Y = 64`, or `height limit not used`).
 
 ### 3D Elevation Reference Grid
 

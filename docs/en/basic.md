@@ -70,6 +70,8 @@ Shortcuts and scroll adjustments respond when Pushdozer is in your main hand or 
 | `↑` / `↓` | Increase / decrease max operation distance (±1; also works inside the config sidebar) |
 | `Ctrl + Scroll` | Quick-adjust current brush dimensions (±1; hold `Shift` for ±3) |
 | `Alt + Scroll` | Quick-adjust max operation distance (±1; hold `Shift` for ±5) |
+| **Middle-click** | Material eyedropper: sample aimed block for active mode (Place / Ramp / Surface Convert / Excavate whitelist) |
+| **`Shift` + Middle-click** | Height eyedropper: set aimed block's Y coordinate as Custom Height |
 
 > **Tip**: Right-click is the only way to execute operations. Holding right-click and dragging automatically merges the entire stroke into **one undo step** (the Status HUD shows a green `●` indicator). Shortcuts and scroll adjustments only change settings.
 
@@ -81,7 +83,7 @@ Follow this single flow for your first terrain edit:
 |------|--------|
 | 1. Get the tool | Creative mode → **Tools** group → **Pushdozer** |
 | 2. Open config | Hold in main hand or offhand, press `K` to open the left sidebar |
-| 3. Choose mode | In **Work Mode**, select **Excavate Mode** → click **Select Blocks to Destroy** inline and check dirt, stone, etc. |
+| 3. Choose mode | In **Work Mode**, select **Excavate Mode** → click **Select Common Terrain** (or **Select Blocks to Destroy** to customize) |
 | 4. Set brush | In **Brush Shape**, pick **Box** ~8×8×3; in **Height Config**, pick **Lock Current Y** |
 | 5. Preview | **Wireframe** is on by default (press `V` to cycle); move your view to see brush bounds, cyan target highlight, and the 3D elevation grid |
 | 6. Execute | **Right-click** (or hold and drag) over the ground — blocks are cleared |

@@ -14,7 +14,8 @@ Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdoz
 - **2 new work modes (10 total)**: **Fluid Fill/Drain** and **Two-Point Ramp**
 - **Surface Convert Slope Filter (Slope Paint)**: All Slopes / Flat Only / Steep Only with configurable 10°–80° angle threshold
 - **Brush Vertical Anchor**: Center / Bottom / Top alignment relative to the aimed block
-- **Workflow & visual aids**: Persistent bottom-left **Status HUD**, `Ctrl/Alt + Scroll` quick adjustments, continuous right-click drag stroke undo merging, **3D Elevation Grid**, and cyan **Target Block Highlight**
+- **Workflow & visual aids**: Persistent bottom-left **Status HUD** (with live ramp distance/ΔY/grade readout), `Ctrl/Alt + Scroll` quick adjustments, **middle-click eyedropper** (material sampling / `Shift`+Middle-click height sampling), continuous right-click drag stroke undo merging, **3D Elevation Grid**, cyan **Target Block Highlight**, and ramp A→B 3D guide line
+- **Sidebar UX polish**: Empty excavate whitelist warning + one-click "Select Common Terrain", live per-mode height semantics line, unified percentage units (with approximate wavelength on noise frequency), per-mode Reset buttons, plus UI controls for Edge Blend, Noise Seed reroll, Subsurface Depth, and Respect Biomes
 - **Server admin controls**: Built-in `config/pushdozer_server.json` (max brush radius, min OP level, creative requirement, cooldown, whitelist, disabled modes) and `/pushdozer reload` command
 - **11 built-in localizations**
 

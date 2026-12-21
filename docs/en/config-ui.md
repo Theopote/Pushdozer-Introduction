@@ -41,7 +41,8 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 
 | Control | Description |
 |---------|-------------|
-| **Select Blocks to Destroy** | Opens multi-select block screen (see [Selection Screens](selection-screens.md)) |
+| **Select Blocks to Destroy** | Opens multi-select block screen (shows selected count when non-empty; see [Selection Screens](selection-screens.md)) |
+| Empty warning + **Select Common Terrain** | Shown when the whitelist is empty; one click adds 18 common natural terrain blocks (dirt, grass, stone, deepslate, sand, gravel, etc.) |
 
 ### Place Mode
 
@@ -56,16 +57,19 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 |---------|-------------|
 | **Standard Smooth / Adaptive Smooth / Smooth Raise / Smooth Lower** | 2×2 radio grid (hover for algorithm tooltips) |
 | **Strength slider** | 10%–100% (0.1–1.0); label adapts by variant: Standard/Adaptive → Smooth Strength; Raise → Raise Strength; Lower → Lower Strength |
+| **Edge Blend** slider | 0%–100% (default 65%); shown for **Smooth Raise / Smooth Lower** to control blending with surrounding terrain |
+| **Reset** button | Restores Smooth defaults |
 
 ### Surface Roughen
 
 | Control | Range | Description |
 |---------|-------|-------------|
-| **Roughness Strength** slider | 0.10–2.00 | Peak noise amplitude (1.0 ≈ ±5 blocks before material modifiers) |
-| **Base Smoothing** slider | 0.00–1.00 | Pre-noise blend toward a smoothed baseline |
+| **Roughness Strength** slider | 10%–200% | Peak noise amplitude (100% ≈ ±5 blocks before material modifiers) |
+| **Base Smoothing** slider | 0%–100% | Pre-noise blend toward a smoothed baseline |
 | **Auto Noise Params** toggle | On / Off | Default on; turn off to reveal the 3 advanced noise sliders below |
-| **Noise Frequency** slider | 0.010–0.150 | Visible only when Auto Noise Params is off |
-| **Noise Persistence** slider | 0.10–0.90 | Same (UI slider range; manual JSON edits clamp to 0.05–0.95) |
+| **Noise Seed** button | 6-hex code | Shows current seed; click to reroll the noise pattern |
+| **Noise Frequency** slider | 0.010–0.150 (with ~wavelength in blocks) | Visible only when Auto Noise Params is off |
+| **Noise Persistence** slider | 10%–90% (0.1–0.9) | Same (UI slider range; manual JSON edits clamp to 0.05–0.95) |
 | **Noise Octaves** slider | 1–6 | Same |
 | **Reset** button | — | Restores all Surface Roughen parameters to defaults |
 
@@ -77,8 +81,10 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 | **Distribution** cycle button | Natural patches / Random scatter |
 | **Slope Filter** cycle button | All Slopes / Flat Only / Steep Only |
 | **Slope Angle** slider | 10°–80° (default 35°; shown when Slope Filter is not All Slopes) |
+| **Subsurface Depth** slider | 0–16 blocks (default 3); maximum depth below surface allowed for conversion |
 | **Allow artificial surfaces** toggle | On / Off (containers and block entities always stay protected) |
 | **Add Block** / **Split Evenly** | 1 block shows Add Block; 2–4 blocks show both side by side; 5 blocks shows Split Evenly only |
+| **Reset** button | Restores Surface Convert defaults |
 
 ### Bone Meal
 
@@ -96,6 +102,8 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 | **Select Plant Types** button | Shown for Custom; opens multi-select plant screen |
 | **Plant Density** slider | 10–100% (slider shows 0–100%; values below 10% clamp on save) |
 | **Cluster Size** slider | 0–100%, controls how tightly plants cluster |
+| **Respect Biomes** toggle | On / Off (default On); restricts planting to biome-appropriate species |
+| **Reset** button | Restores Batch Plant defaults |
 
 ### Shoreline Material Transition
 
@@ -107,6 +115,7 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 | **Select Blocks / Select Plants** buttons | Shown side by side for Custom type only |
 | **Vegetation Density** slider | 0–100%; always shown for Custom, or when vegetation is enabled |
 | **Operate Above Height / Operate Below Height** checkboxes | Mutually exclusive; requires a non–No Limit height mode (disabled with tooltip otherwise) |
+| **Reset** button | Restores Shoreline defaults |
 
 ### Fluid Fill/Drain
 
@@ -126,6 +135,7 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 | **Adaptive Biome / Specific Block** | Radio | Choose surface material for the ramp core |
 | Block icon + **[Block Name]** | — | Shown when Specific Block is active (default Cobblestone); opens terrain block picker |
 | Info label | — | "Right-click A -> B; Sneak+click to reset" |
+| **Reset** button | — | Restores Two-Point Ramp defaults |
 
 ---
 
@@ -171,7 +181,7 @@ Click the height trigger button to open the 2-column flyout:
 | **Lock Current Y** | Trigger shows `(Y=xxx)`; inline **Lock Current Y** re-lock button + **Elevation Grid** toggle |
 | **Custom Height** | **Height slider** (Y = −64 to 320) + **Elevation Grid** toggle |
 
-Switching height mode shows an action-bar toast.
+The bottom of the section renders a **live per-mode height semantic hint** (e.g., "Active mode: excavate Y ≥ 65", "Active mode: place Y ≤ 64", "Active mode: fluid surface Y = 64", or "Active mode: height limit not used") that updates immediately when you drag the slider or switch modes. Switching height mode also shows an action-bar toast.
 
 ---
 
