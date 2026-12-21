@@ -10,12 +10,12 @@ Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdoz
 
 ### Added & Reworked
 
-- **Left-docked config sidebar**: Non-blurring sidebar UI with right-expanding 2-column flyouts and inline mode/shape controls for live 3D brush preview
-- **2 new work modes (10 total)**: **Fluid Fill/Drain** and **Two-Point Ramp**
+- **Left-docked config sidebar**: Non-blurring compact sidebar UI (156–192 px wide) with collapsible section headers (state persisted across sessions), workflow-grouped 2-column mode flyout (4 categories), and inline mode/shape controls for live 3D brush preview
+- **3 new work modes (11 total)**: **Flatten to Height**, **Fluid Fill/Drain**, and **Two-Point Ramp**
 - **Surface Convert Slope Filter (Slope Paint)**: All Slopes / Flat Only / Steep Only with configurable 10°–80° angle threshold
-- **Brush Vertical Anchor**: Center / Bottom / Top alignment relative to the aimed block
-- **Workflow & visual aids**: Persistent bottom-left **Status HUD** (with live ramp distance/ΔY/grade readout), `Ctrl/Alt + Scroll` quick adjustments, **middle-click eyedropper** (material sampling / `Shift`+Middle-click height sampling), continuous right-click drag stroke undo merging, **3D Elevation Grid**, cyan **Target Block Highlight**, and ramp A→B 3D guide line
-- **Sidebar UX polish**: Empty excavate whitelist warning + one-click "Select Common Terrain", live per-mode height semantics line, unified percentage units (with approximate wavelength on noise frequency), per-mode Reset buttons, plus UI controls for Edge Blend, Noise Seed reroll, Subsurface Depth, and Respect Biomes
+- **Brush Vertical Anchor & Edge Falloff**: Center / Bottom / Top alignment; Hard / Linear / Cosine / Gaussian edge falloff curves for Flatten, Smooth, and Surface Roughen (hidden in other modes)
+- **Workflow & visual aids**: Persistent bottom-left **Status HUD** (with server-synced live undo depth `Undo:X/30`, automatic hotbar avoidance, and live ramp distance/ΔY/grade readout), `Ctrl/Alt + Scroll` quick adjustments, **middle-click eyedropper** (material sampling / `Shift`+Middle-click height sampling), continuous right-click drag stroke undo merging, **3D Elevation Grid**, cyan **Target Block Highlight**, and ramp A→B 3D guide line
+- **Sidebar & tool polish**: Empty excavate whitelist warning + one-click "Select Common Terrain", live per-mode height semantics line, unified percentage units (with approximate wavelength on noise frequency), per-mode Reset buttons, localized block selection screen status bars; Fluid Fill/Drain supports raw aimed surface Y, aquatic plant clearing, and clean undo across flowing fluid backfill; Two-Point Ramp constrains core strictly to A→B and hides redundant brush geometry preview
 - **Server admin controls**: Built-in `config/pushdozer_server.json` (max brush radius, min OP level, creative requirement, cooldown, whitelist, disabled modes) and `/pushdozer reload` command
 - **11 built-in localizations**
 
@@ -77,7 +77,7 @@ Full developer changelog: [GitHub CHANGELOG](https://github.com/Theopote/Pushdoz
 
 | Doc Version | Mod Version | Notes |
 |-------------|-------------|-------|
-| v1.2.0 | Pushdozer 1.2.0 | Current docs; 10 work modes, left-docked sidebar UI, HUD/scroll/stroke merging, `pushdozer_server.json` |
+| v1.2.0 | Pushdozer 1.2.0 | Current docs; 11 work modes (including Flatten/Fluid/Ramp), collapsible compact sidebar UI, edge falloff, HUD undo depth, `pushdozer_server.json` |
 | v1.1.2 | Pushdozer 1.1.2 | Dynamic smooth slider labels, surface convert wording |
 | v1.1.1 | Pushdozer 1.1.1 | 8 UI modes, 4 smooth variants, full selection screen docs |
 

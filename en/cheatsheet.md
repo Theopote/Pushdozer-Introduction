@@ -13,7 +13,7 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 | Key | Action |
 |-----|--------|
 | `K` | Left config sidebar |
-| `G` | Cycle work mode (10 modes) |
+| `G` | Cycle work mode (11 modes) |
 | `U` | Cycle brush shape (8 shapes) |
 | `V` | Cycle display mode |
 | `↑`/`↓` | Distance ±1 |
@@ -28,7 +28,7 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 
 ---
 
-## Work Modes (G cycle, 10 modes)
+## Work Modes (G cycle, 11 modes)
 
 | # | Mode | One-liner |
 |---|------|-----------|
@@ -42,6 +42,7 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 | 8 | Shoreline | Water-edge material blend |
 | 9 | Fluid Fill/Drain | Fill or drain water/lava |
 | 10 | Two-Point Ramp | Graded ramp/path between two points |
+| 11 | Flatten to Height | Cut & fill to target Y in one pass |
 
 ---
 
@@ -49,7 +50,7 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 
 Sphere → Box → Octahedron → Cylinder → Cone → Ellipsoid → Tetrahedron → Triangular Prism
 
-Size: **1–64** · Anchor: **Center / Bottom / Top**
+Size: **1–64** · Anchor: **Center / Bottom / Top** · Edge Falloff (Smooth/Roughen/Flatten): **Hard / Linear / Cosine / Gaussian**
 
 ---
 
@@ -61,8 +62,8 @@ Wireframe → Point Cloud → Surface → None
 
 ## Height Quick Reference
 
-| Mode | Excavate | Place | Fluid Fill Surface |
-|------|----------|-------|--------------------|
+| Mode | Excavate | Place | Flatten Target / Fluid Fill Surface |
+|------|----------|-------|-------------------------------------|
 | No Limit | Any | Any | Aimed block Y |
 | Follow Player | Y ≥ foot Y | Y ≤ foot Y−1 | foot Y−1 |
 | Lock/Custom | Y ≥ lock+1 | Y ≤ lock | lock Y |
@@ -85,7 +86,7 @@ Wireframe → Point Cloud → Surface → None
 | Item | Value |
 |------|-------|
 | Mode | Excavate |
-| Geometry | Box 5³ (Anchor: Center) |
+| Geometry | Box 5³ (Anchor: Center; Falloff: Cosine) |
 | Display | Wireframe (HUD on, 3D elevation grid on) |
 | Distance | 20 |
 | Height | No Limit |

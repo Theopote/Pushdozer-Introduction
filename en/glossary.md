@@ -10,9 +10,10 @@ A reference of common in-game terms and concepts used in Pushdozer.
 |------|-------------|
 | **Pushdozer** | The terrain editing tool item from the Creative Tools tab; non-stackable |
 | **Brush** | The 3D volume affected by one operation, defined by geometry type and size |
-| **Work Mode** | The operation type executed on right-click; 10 modes available |
+| **Work Mode** | The operation type executed on right-click; 11 modes available |
 | **Geometry** | The 3D shape of the brush; 8 types (sphere, box, etc.) |
 | **Brush Anchor** | Vertical brush alignment relative to aimed block: Center / Bottom / Top |
+| **Edge Falloff** | Weight transition curve near brush edges: Hard / Linear / Cosine / Gaussian (used by Flatten, Smooth, and Surface Roughen) |
 | **Height** | Vertical reference level for restricting excavate/place/shoreline layers |
 | **Operation Distance** | Max raycast reach along your look direction (1–99, default 20) |
 | **Preview** | Client-side brush indicator; does not affect actual operations |
@@ -31,6 +32,7 @@ All shortcuts (including `K`) and right-click execution work with the Pushdozer 
 |------|-------------|
 | **Excavate** | Replaces whitelisted blocks inside the brush with air |
 | **Place** | Fills the brush with natural terrain blocks |
+| **Flatten to Height** | Cuts high terrain and fills low terrain to a target elevation Y in one pass |
 | **Smooth** | Reshapes terrain elevation; 4 variants available |
 | **Standard Smooth** | Gaussian blur leveling; strong per-stroke change |
 | **Adaptive Smooth** | Multi-scale bilateral filter; preserves large landforms |
@@ -95,7 +97,7 @@ All shortcuts (including `K`) and right-click execution work with the Pushdozer 
 | **Surface** | Semi-transparent faces showing brush volume |
 | **None** | No preview |
 | **Left Config Sidebar** | Non-blurring docked sidebar opened via `K`, with right flyout selectors and inline controls |
-| **Status HUD** | Compact bottom-left status card shown while holding Pushdozer (mode, drag dot, brush, height, distance) |
+| **Status HUD** | Compact bottom-left status card shown while holding Pushdozer (mode, drag dot, undo depth, height, distance; auto-avoids hotbar) |
 | **3D Elevation Grid** | Amber horizontal reference grid rendered at the active elevation plane when height ≠ No Limit |
 | **Stroke Session** | Holding right-click to drag continuously; merges the whole stroke into one undo step |
 

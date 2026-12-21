@@ -39,6 +39,7 @@
     "shape": "Box",
     "geometryType": "BOX",
     "brushAnchor": "CENTER",
+    "brushFalloff": "COSINE",
     "radius": 5,
     "length": 5,
     "width": 5,
@@ -136,6 +137,7 @@
 | `SHORELINE_PROCESS` | 水岸材质过渡 |
 | `FLUID_FILL` | 注水/抽水 |
 | `RAMP_PATH` | 两点坡道 |
+| `FLATTEN` | 整平到标高 |
 
 ### brush — 笔刷与标高
 
@@ -143,6 +145,7 @@
 |------|------|--------|
 | `geometryType` | 几何体类型 | `BOX` |
 | `brushAnchor` | 笔刷垂直锚点（`CENTER` / `BOTTOM` / `TOP`） | `CENTER` |
+| `brushFalloff` | 边缘衰减曲线（`HARD` / `LINEAR` / `COSINE` / `GAUSSIAN`） | `COSINE` |
 | `radius` / `length` / `width` / `height` 等 | 各几何体尺寸参数 | `5` |
 | `heightMode` | 标高模式 | `NO_LIMIT` |
 | `lockedHeight` | 锁定/自定义标高值 | `0` |
@@ -170,7 +173,7 @@
 | `surfaceConvertBlocks` | 表层转换方块列表及占比 | 草方块 100% |
 | `surfaceConvertDistribution` | 分布模式 | `PATCHY`（自然斑块） |
 | `convertArtificialSurfaces` | 允许转换人工方块 | `false` |
-| `surfaceConvertMaxBelowSurfaceDepth` | 地表以下转换深度（−1 至 16，仅 JSON 可调） | `3` |
+| `surfaceConvertMaxBelowSurfaceDepth` | 地下转换深度（0–16 格，侧边栏可调） | `3` |
 | `surfaceConvertSlopeFilter` | 坡度过滤（`ALL` / `FLAT_ONLY` / `STEEP_ONLY`） | `ALL` |
 | `surfaceConvertSlopeAngle` | 坡度阈值（10–80°） | `35` |
 
