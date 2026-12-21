@@ -12,14 +12,14 @@ Press `K` to open the **Pushdozer Configuration** sidebar while holding the Push
 
 ## Sidebar Layout
 
-The configuration screen docks to the left edge of the screen (**does not pause the game or blur the 3D world**), keeping the center viewport clear so you can inspect the live brush preview as you adjust parameters. When content exceeds the window height, scroll with the mouse wheel or the sidebar scrollbar.
+The configuration screen docks to the left edge of the screen (**does not pause the game or blur the 3D world**) with a compact layout (156–192 px wide), keeping the center viewport clear so you can inspect the live brush preview as you adjust parameters. Click any section header to **collapse or expand** its card (collapse state persists across sessions). When content exceeds the window height, scroll with the mouse wheel or the sidebar scrollbar.
 
-Five scrollable sections from top to bottom plus a pinned footer:
+Five collapsible scrollable sections from top to bottom plus a pinned footer:
 
 | # | Section | Interaction | Description |
 |---|---------|-------------|-------------|
-| 1 | **Work Mode** | Opens a 2-column flyout to the right | Pick one of 10 work modes; all parameters for the active mode appear **inline** below |
-| 2 | **Brush Shape** | Opens a 2-column flyout to the right | Pick one of 8 geometries; inline dimension sliders (1–64) and **Brush Anchor** (Center / Bottom / Top) appear below |
+| 1 | **Work Mode** | Opens a 2-column flyout grouped into 4 workflow categories | Pick one of 11 work modes; all parameters for the active mode appear **inline** below |
+| 2 | **Brush Shape** | Opens a 2-column flyout to the right | Pick one of 8 geometries; inline dimension sliders (1–64), **Brush Anchor** (Center / Bottom / Top), and **Edge Falloff** (in Smooth / Surface Roughen / Flatten) appear below |
 | 3 | **Height Config** | Opens a 2-column flyout to the right | Pick one of 4 height modes; inline custom Y slider or re-lock button plus **Elevation Grid** toggle |
 | 4 | **Display Mode** | Inline 2×2 radio grid | One-click preview toggle: None / Wireframe / Point Cloud / Surface (also `V`) |
 | 5 | **Maximum Operation Distance** | Inline slider + toggle | Max distance slider (1–99, default 20; `↑`/`↓` also works while open) and **Status HUD** toggle |
@@ -31,9 +31,16 @@ Five scrollable sections from top to bottom plus a pinned footer:
 
 ## 1. Work Mode Section
 
-Click the **Work Mode** trigger button to open the 2-column flyout to the right. The `G` key cycles all **10 modes** in order:
+Click the **Work Mode** trigger button to open the 2-column flyout organized into **4 workflow groups**:
 
-**Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp**
+- **Terrain Shaping**: Excavate, Place, Flatten to Height, Smooth
+- **Surface & Texture**: Surface Roughen, Surface Convert, Shoreline Material Transition
+- **Vegetation**: Batch Plant, Bone Meal
+- **Fluids & Engineering**: Fluid Fill/Drain, Two-Point Ramp
+
+The `G` key cycles all **11 modes** in order:
+
+**Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp → Flatten to Height**
 
 > Legacy standalone Smooth Raise, Smooth Lower, and Adaptive Smooth are merged into **Smooth** mode variants; old configs migrate automatically.
 
@@ -137,6 +144,12 @@ Click the **Work Mode** trigger button to open the 2-column flyout to the right.
 | Info label | — | "Right-click A -> B; Sneak+click to reset" |
 | **Reset** button | — | Restores Two-Point Ramp defaults |
 
+### Flatten to Height
+
+| Control | Description |
+|---------|-------------|
+| Info label | "Cuts & fills to target height (or aimed Y)"; configure target Y in **Height Config** and transition curve via **Edge Falloff** in **Brush Shape** |
+
 ---
 
 ## 2. Brush Shape Section
@@ -168,6 +181,17 @@ Directly below the dimension sliders, choose how the brush aligns vertically rel
 | **Bottom** | `BOTTOM` | Brush bottom sits on the aimed Y (great for building up from ground) |
 | **Top** | `TOP` | Brush top aligns with the aimed Y (great for digging down) |
 
+### Edge Falloff
+
+Shown below the anchor row **only** when the active work mode supports edge weight blending (**Smooth**, **Surface Roughen**, **Flatten to Height**); hidden in other modes to keep the sidebar clean. Click to cycle 4 curves:
+
+| Curve | Enum | Effect |
+|-------|------|--------|
+| **Hard** | `HARD` | Constant weight 1 across the brush; crisp flat cuts |
+| **Linear** | `LINEAR` | Linearly tapers from center to edge |
+| **Cosine** | `COSINE` | Default; smooth S-curve blend into surrounding terrain |
+| **Gaussian** | `GAUSSIAN` | Concentrated center with a soft, gradual outer fade |
+
 ---
 
 ## 3. Height Config Section
@@ -181,7 +205,7 @@ Click the height trigger button to open the 2-column flyout:
 | **Lock Current Y** | Trigger shows `(Y=xxx)`; inline **Lock Current Y** re-lock button + **Elevation Grid** toggle |
 | **Custom Height** | **Height slider** (Y = −64 to 320) + **Elevation Grid** toggle |
 
-The bottom of the section renders a **live per-mode height semantic hint** (e.g., "Active mode: excavate Y ≥ 65", "Active mode: place Y ≤ 64", "Active mode: fluid surface Y = 64", or "Active mode: height limit not used") that updates immediately when you drag the slider or switch modes. Switching height mode also shows an action-bar toast.
+The bottom of the section renders a **live per-mode height semantic hint** (e.g., "Active mode: excavate Y ≥ 65", "Active mode: place Y ≤ 64", "Active mode: flatten to Y = 64", "Active mode: fluid surface Y = 64", or "Active mode: height limit not used") that updates immediately when you drag the slider or switch modes. Switching height mode also shows an action-bar toast.
 
 ---
 

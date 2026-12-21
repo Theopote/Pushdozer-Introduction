@@ -39,6 +39,7 @@ All fields below are valid and match the mod's first-run defaults:
     "shape": "Box",
     "geometryType": "BOX",
     "brushAnchor": "CENTER",
+    "brushFalloff": "COSINE",
     "radius": 5,
     "length": 5,
     "width": 5,
@@ -137,6 +138,7 @@ All fields below are valid and match the mod's first-run defaults:
 | `SHORELINE_PROCESS` | Shoreline Material Transition |
 | `FLUID_FILL` | Fluid Fill/Drain |
 | `RAMP_PATH` | Two-Point Ramp |
+| `FLATTEN` | Flatten to Height |
 
 ### brush — Brush & Height
 
@@ -144,6 +146,7 @@ All fields below are valid and match the mod's first-run defaults:
 |-------|-------------|---------|
 | `geometryType` | Geometry type | `BOX` |
 | `brushAnchor` | Vertical brush anchor (`CENTER` / `BOTTOM` / `TOP`) | `CENTER` |
+| `brushFalloff` | Edge falloff curve (`HARD` / `LINEAR` / `COSINE` / `GAUSSIAN`) | `COSINE` |
 | `radius` / `length` / `width` / `height` etc. | Size parameters per geometry | `5` |
 | `heightMode` | Height mode | `NO_LIMIT` |
 | `lockedHeight` | Locked/custom height value | `0` |
@@ -171,7 +174,7 @@ All fields below are valid and match the mod's first-run defaults:
 | `surfaceConvertBlocks` | Surface convert blocks & percentages | grass block 100% |
 | `surfaceConvertDistribution` | Distribution mode | `PATCHY` (natural patches) |
 | `convertArtificialSurfaces` | Allow converting artificial blocks | `false` |
-| `surfaceConvertMaxBelowSurfaceDepth` | Depth below surface for conversion (−1 to 16, JSON only) | `3` |
+| `surfaceConvertMaxBelowSurfaceDepth` | Subsurface conversion depth (0–16 blocks, editable in sidebar) | `3` |
 | `surfaceConvertSlopeFilter` | Slope filter (`ALL` / `FLAT_ONLY` / `STEEP_ONLY`) | `ALL` |
 | `surfaceConvertSlopeAngle` | Slope angle threshold (10–80°) | `35` |
 

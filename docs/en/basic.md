@@ -36,8 +36,8 @@ Press `K` to open the **left-docked sidebar** configuration screen (does not pau
 
 | Section | Description |
 |---------|-------------|
-| **Work Mode** | Opens a right flyout to pick from 10 modes, with all parameters for the active mode inline below |
-| **Brush Shape** | Opens a right flyout to pick from 8 geometries, with inline size sliders (1–64) and **Brush Anchor** (Center / Bottom / Top) |
+| **Work Mode** | Opens a right flyout (grouped into 4 workflow categories) to pick from 11 modes, with all parameters for the active mode inline below |
+| **Brush Shape** | Opens a right flyout to pick from 8 geometries, with inline size sliders (1–64), **Brush Anchor** (Center / Bottom / Top), and **Edge Falloff** curves for Smooth, Surface Roughen, and Flatten |
 | **Height Config** | Choose one of 4 height modes, adjust custom Y or re-lock, and toggle the **3D Elevation Grid** |
 | **Display Mode** | Inline 2×2 grid for one-click preview switching (None / Wireframe / Point Cloud / Surface) |
 | **Maximum Operation Distance** | Distance slider (1–99, default 20) and bottom-left **Status HUD** toggle |
@@ -62,7 +62,7 @@ Shortcuts and scroll adjustments respond when Pushdozer is in your main hand or 
 | Key | Action |
 |-----|--------|
 | `K` | Open/close left config sidebar |
-| `G` | Cycle work modes (10 modes) |
+| `G` | Cycle work modes (11 modes) |
 | `U` | Cycle brush geometries (8 types) |
 | `V` | Cycle display modes (Wireframe → Point Cloud → Surface → None → …) |
 | `Ctrl+Z` | Undo last operation (a continuous right-click drag merges into one step) |

@@ -16,6 +16,17 @@ Below the dimension sliders, choose how the brush aligns vertically relative to 
 | **Bottom** | `BOTTOM` | Brush bottom sits on aimed Y | Building hills or foundations upward from ground |
 | **Top** | `TOP` | Brush top aligns with aimed Y | Excavating pits, ponds, or basements downward |
 
+## Brush Edge Falloff
+
+When using **Smooth**, **Surface Roughen**, or **Flatten to Height**, an **Edge Falloff** cycle button appears below the anchor selector (automatically hidden in other modes):
+
+| Curve | Enum | Characteristics | Typical Use |
+|-------|------|-----------------|-------------|
+| **Hard** | `HARD` | Constant weight 1 across the brush | Crisp flat terraces and stepped platforms |
+| **Linear** | `LINEAR` | Linearly tapers from center to edge | Even, uniform slope transitions |
+| **Cosine** | `COSINE` | Default; smooth S-curve blend | Natural terrain flattening and hill smoothing |
+| **Gaussian** | `GAUSSIAN` | Concentrated center with soft outer fade | Gentle touch-ups, local mounds/depressions |
+
 ## Spatial overview (side view)
 
 ```

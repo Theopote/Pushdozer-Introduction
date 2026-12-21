@@ -9,7 +9,7 @@ Defaults, system limits, in-game messages, and operation mechanics for Pushdozer
 | Setting | Default |
 |---------|---------|
 | Work Mode | Excavate |
-| Brush Geometry | Box 5×5×5 (Anchor: Center) |
+| Brush Geometry | Box 5×5×5 (Anchor: Center; Edge Falloff: Cosine) |
 | Display Mode | Wireframe; Status HUD On; 3D Elevation Grid On |
 | Max Operation Distance | 20 |
 | Height Mode | No Limit |
@@ -74,7 +74,7 @@ The brush geometry is built around this center, then height filters apply.
 | History depth | 30 steps per player per dimension |
 | Cooldown | Minimum 300 ms between undo/redo |
 | New operation | Clears redo stack |
-| Validation | Skips positions where current block ≠ recorded state |
+| Validation | Skips positions where current block ≠ recorded state (Fluid Fill/Drain allows flowing fluid backfill so fluid edits undo cleanly) |
 | Failure | Shows conflict message if region busy or all positions invalid |
 | Multiplayer | Server-side; changes sync to all clients |
 
@@ -196,7 +196,7 @@ All shortcuts, scroll adjustments, and right-click execution work when Pushdozer
 | Key | Action | Hold requirement |
 |-----|--------|------------------|
 | `K` | Open/close left config sidebar | Main or offhand |
-| `G` | Cycle work modes (10 modes) | Main or offhand |
+| `G` | Cycle work modes (11 modes) | Main or offhand |
 | `U` | Cycle brush geometries (8 shapes) | Main or offhand |
 | `V` | Cycle display modes | Main or offhand |
 | `↑` / `↓` | Adjust operation distance (±1) | Main or offhand |

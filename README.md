@@ -1,6 +1,6 @@
 # Pushdozer
 
-Pushdozer 模组使用文档（适用于 v1.2.0+）。涵盖安装入门、侧边栏配置界面、10 种工作模式、笔刷与标高、状态栏 HUD 与快捷滚轮、实战教程、多人服务器配置、参数参考与常见问题等主题。
+Pushdozer 模组使用文档（适用于 v1.2.0+）。涵盖安装入门、侧边栏配置界面、11 种工作模式、笔刷与标高、状态栏 HUD 与快捷滚轮、实战教程、多人服务器配置、参数参考与常见问题等主题。
 
 在线文档：[https://theopote.github.io/Pushdozer-Introduction](https://theopote.github.io/Pushdozer-Introduction)
 

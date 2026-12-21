@@ -52,17 +52,17 @@ Max operation distance controls how far you can reach (default 20, range 1–99)
 
 ### Bottom-Left Status HUD
 
-While holding Pushdozer with no screen open, a compact 3-line dark card appears in the bottom-left corner (toggleable via **Status HUD** in the config sidebar):
+While holding Pushdozer with no screen open, a compact 3-line dark card appears in the bottom-left corner (toggleable via **Status HUD** in the config sidebar). When the window is narrow or the card would overlap the vanilla bottom hotbar, the HUD **automatically shifts above the hotbar**:
 
 | Line | Contents |
 |------|----------|
 | Line 1 | Active work mode (with smooth variant, fluid op + type, or ramp `W=width` plus live `L=dist ΔY=rise grade%` once start A is set, turning red over 128 blocks); turns green with a `●` dot during a continuous right-click drag stroke |
-| Line 2 | Brush geometry and dimensions (e.g. `5×5×5`, `R=8`), plus `[Bottom]` or `[Top]` when using a non-center anchor |
+| Line 2 | Live undo depth (e.g. `Undo:4/30`), synced from the server for the current dimension |
 | Line 3 | Active height limit (`Y=64` / `Y=64 ↕` / `Free`) and max operation distance |
 
 ### Target Block Highlight
 
-While holding Pushdozer, a **cyan 3D wireframe outline** highlights the block targeted by your crosshair—even beyond vanilla reach (opaque when hitting a block, semi-transparent when aiming at max distance in mid-air). In **Two-Point Ramp** mode with start point A set, a green anchor box and a **3D guide line** from A to your crosshair are also rendered (gold within 128 blocks, red when out of range).
+While holding Pushdozer, a **cyan 3D wireframe outline** highlights the block targeted by your crosshair—even beyond vanilla reach (opaque when hitting a block, semi-transparent when aiming at max distance in mid-air). In **Two-Point Ramp** mode, the 3D brush geometry preview is automatically hidden to avoid clutter; once start point A is set, a green anchor box and a **3D guide line** from A to your crosshair are rendered (gold within 128 blocks, red when out of range).
 
 ### 3D Elevation Grid
 

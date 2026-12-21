@@ -46,7 +46,7 @@ Lock/Custom:  reference Y = lockedHeight, fixed
 
 ### Live Per-Mode Semantics
 
-The bottom of the **Height Config** sidebar section dynamically displays what the active height means for the current work mode (e.g., `excavate Y ≥ 65`, `place Y ≤ 64`, `fluid surface Y = 64`, or `height limit not used`).
+The bottom of the **Height Config** sidebar section dynamically displays what the active height means for the current work mode (e.g., `excavate Y ≥ 65`, `place Y ≤ 64`, `flatten to Y = 64`, `fluid surface Y = 64`, or `height limit not used`).
 
 ### 3D Elevation Reference Grid
 
@@ -72,11 +72,21 @@ Whenever Height Mode is not **No Limit** and brush preview is active, an **amber
 | Follow Player | Y ≤ player foot Y − 1 |
 | Lock / Custom | Y ≤ lockedHeight |
 
+### Flatten to Height
+
+| Height Mode | Target Elevation Y |
+|-------------|--------------------|
+| No Limit | Aimed block Y |
+| Follow Player | Player foot `Y − 1` |
+| Lock / Custom | `lockedHeight` |
+
+Cuts terrain above the target Y and fills terrain below it in a single pass; edge blending is controlled by **Edge Falloff**.
+
 ### Smooth / Surface Roughen / Surface Convert / Bone Meal / Batch Plant / Two-Point Ramp
 
 | Height Mode | Behavior |
 |-------------|----------|
-| All | **Not restricted by height** (height applies to Excavate, Place, Shoreline, and Fluid Fill surface) |
+| All | **Not restricted by height** (height applies to Excavate, Place, Flatten, Shoreline, and Fluid Fill surface) |
 
 ### Fluid Fill/Drain
 
@@ -116,7 +126,7 @@ Fill only fills air, replaceable blocks, and waterloggable blocks at `Y ≤ surf
 
 | Scenario | Recommended | With Mode |
 |----------|-------------|-----------|
-| Flat ground | Lock Player Height | Excavate (cut high) or Place (fill low) |
+| Flat ground | Lock Player Height | **Flatten to Height** (cut & fill in one pass), or Excavate / Place separately |
 | Clear above foot only | Follow Player | Excavate |
 | Underground digging | No Limit | Excavate |
 | Build at Y=64 | Custom Y=64 | Excavate or Place |

@@ -79,8 +79,8 @@ The sidebar docks to the left edge without pausing or blurring the 3D world so y
 
 | Section | Shortcut | Description |
 |---------|----------|-------------|
-| Work Mode ▶ | `G` | 2-column flyout for 10 modes; mode params inline below |
-| Brush Shape ▶ | `U` / `Ctrl+Scroll` | 2-column flyout for 8 shapes; inline size sliders + anchor (Center/Bottom/Top) |
+| Work Mode ▶ | `G` | 2-column flyout grouped into 4 categories for 11 modes; mode params inline below |
+| Brush Shape ▶ | `U` / `Ctrl+Scroll` | 2-column flyout for 8 shapes; inline size sliders + anchor (Center/Bottom/Top) + Edge Falloff (Smooth/Roughen/Flatten) |
 | Height Config ▶ | — | Flyout for 4 height modes; inline Y slider/re-lock + 3D Elevation Grid toggle |
 | Display Mode | `V` | 2×2 one-click preview grid |
 | Max Operation Distance | `↑`/`↓` / `Alt+Scroll` | Distance slider (1–99) + Status HUD toggle |
@@ -92,7 +92,7 @@ The sidebar docks to the left edge without pausing or blurring the 3D world so y
 
 ## 3. Work Mode Flyout Selector
 
-Click **Work Mode ▶** to open the 2-column flyout to the right listing all **10** work modes (including **Fluid Fill/Drain** and **Two-Point Ramp**). Clicking selects the mode and immediately updates the inline controls below.
+Click **Work Mode ▶** to open the 2-column flyout to the right grouped into **Terrain Shaping / Surface & Texture / Vegetation / Fluids & Engineering**, listing all **11** work modes (including **Flatten to Height**, **Fluid Fill/Drain**, and **Two-Point Ramp**). Click any section header to collapse or expand its card.
 
 <!-- Screenshot placeholder: 2-column work mode flyout -->
 

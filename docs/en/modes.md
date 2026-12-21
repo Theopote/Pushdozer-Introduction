@@ -1,6 +1,6 @@
 # Work Modes
 
-Pushdozer provides **10** player-facing work modes. Press `G` to cycle. Selecting a mode in the left config sidebar displays all of its parameters **inline** right below.
+Pushdozer provides **11** player-facing work modes. Press `G` to cycle. Clicking the mode button in the left config sidebar opens a flyout organized into **4 workflow groups**, and selecting a mode displays all of its parameters **inline** right below.
 
 > **Execution**: Hold Pushdozer in your main hand or offhand and **right-click** the target (or hold right-click and drag to merge the whole stroke into one undo step). Shortcuts and scroll adjustments only change settings.
 
@@ -10,6 +10,7 @@ Pushdozer provides **10** player-facing work modes. Press `G` to cycle. Selectin
 |------|:--------------:|:-----------------:|:-----------------:|-------------|
 | Excavate | — | Removes blocks | — | Clear, dig, level |
 | Place | Optional fill | Yes | — | Fill holes, surface |
+| **Flatten to Height** | Yes (cut & fill) | Fills with natural blocks | — | Level sites to a target Y in one pass |
 | Smooth (4 variants) | Yes | May rebuild surface | — | Level, raise/lower |
 | Surface Roughen | Yes | May rebuild surface | — | Naturalize flat terrain |
 | Surface Convert | No | Yes (with slope filter) | — | Mix materials, cliff/flat layering |
@@ -19,7 +20,7 @@ Pushdozer provides **10** player-facing work modes. Press `G` to cycle. Selectin
 | **Fluid Fill/Drain** | No | Adds/removes fluids | — | Flood lakes/rivers, drain water/lava |
 | **Two-Point Ramp** | Yes | Yes | — | Build graded ramps and paths from A to B |
 
-**G cycle order**: Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp
+**G cycle order**: Excavate → Place → Smooth → Surface Roughen → Surface Convert → Bone Meal → Batch Plant → Shoreline Process → Fluid Fill/Drain → Two-Point Ramp → Flatten to Height
 
 ---
 
@@ -97,6 +98,34 @@ Blocks outside the range are **silently skipped**—no chat message.
 |----------|------|--------|
 | Quick surface | Adaptive Biome | Lock Player Height |
 | Artificial platform | Specific natural block | Lock / Custom |
+
+---
+
+## Flatten to Height
+
+**What it does**: Cuts columns above the target elevation and fills columns below it in a single pass, eliminating the need to stitch separate Excavate and Place strokes together.
+
+### How to use
+
+1. Select **Flatten to Height** in the left config sidebar
+2. Set the target elevation under **Height Config** (e.g. **Lock Current Y** or **Custom Height**, or **`Shift` + Middle-click** a reference block in-world; in **No Limit** mode it uses the aimed block's Y)
+3. Under **Brush Shape**, pick an **Edge Falloff** curve: **Hard** for a crisp flat terrace, or **Linear / Cosine / Gaussian** to blend smoothly into surrounding terrain
+4. Right-click (or hold and drag) over the target area
+
+### Target elevation rules
+
+| Height mode | Target elevation Y |
+|-------------|--------------------|
+| No Limit | Aimed block Y |
+| Follow Player | Player foot `Y − 1` |
+| Lock / Custom | `lockedHeight` |
+
+### Recommended settings
+
+| Scenario | Edge Falloff | Height |
+|----------|--------------|--------|
+| Crisp building terrace | Hard | Custom or Lock |
+| Blended plaza / clearing | Cosine (default) or Gaussian | Lock Current Y |
 
 ---
 
@@ -371,10 +400,10 @@ Follows general height filtering; plants need valid ground.
 | Operation | Behavior |
 |-----------|----------|
 | **Fill** | Fills air and replaceable blocks at `Y ≤ surfaceY` inside the brush; Water also sets `waterlogged=true` on waterloggable blocks |
-| **Drain** | Removes all matching fluid inside the brush; Water also removes bubble columns and clears `waterlogged` states |
+| **Drain** | Removes all matching fluid inside the brush; Water also removes bubble columns, clears `waterlogged` states, and clears inherently submerged aquatic plants without `WATERLOGGED` (e.g. seagrass, kelp) |
 
-- **Fill surface Y**: follows **Height Config** (`lockedHeight` for Lock/Custom, `foot Y − 1` for Follow Player, aimed block Y when No Limit).
-- **Drain** ignores surface Y cutoff and clears all matching fluid inside the brush.
+- **Fill surface Y**: follows **Height Config** (`lockedHeight` for Lock/Custom, `foot Y − 1` for Follow Player, raw aimed block Y when No Limit — unaffected by brush anchor offset).
+- **Drain** ignores surface Y cutoff and clears all matching fluid inside the brush. Both Fill and Drain support `Ctrl+Z` undo cleanly even if flowing fluid backfilled.
 
 ### Recommended settings
 
@@ -409,8 +438,8 @@ Follows general height filtering; plants need valid ground.
 ### Common mistakes
 
 - Maximum horizontal distance between A and B is **128 blocks**; chain multiple segments for longer roads
-- Start/end points use the raw aimed block and are **not** affected by brush geometry or anchor
-- Changing dimensions automatically clears any stored anchor from the previous dimension
+- Start/end points use the raw aimed block and are **not** affected by brush geometry or anchor; 3D brush geometry preview is automatically hidden in Two-Point Ramp mode so only the anchor box, 3D guide line, and target highlight are shown
+- The flat ramp core stays strictly within the A→B segment bounds; changing dimensions automatically clears any stored anchor from the previous dimension
 
 ### Recommended settings
 
