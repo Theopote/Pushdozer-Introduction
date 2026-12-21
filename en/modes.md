@@ -30,7 +30,7 @@ Pushdozer provides **10** player-facing work modes. Press `G` to cycle. Selectin
 ### How to use
 
 1. Select **Excavate**
-2. Click **Select blocks to destroy** and check at least one block type
+2. If the whitelist is empty, click **Select Common Terrain** (or **Select Blocks to Destroy** to customize; you can also **middle-click** blocks in-world to add them to the whitelist)
 3. Choose brush shape and size; set height mode (optional)
 4. Right-click the target
 
@@ -207,6 +207,7 @@ Follows general height filtering.
 | **Random scatter** | Independent random per column |
 | **Slope Filter (Slope Paint)** | **All Slopes** (default) / **Flat Only** (≤ angle) / **Steep Only** (≥ angle) for natural grass-on-flats and stone-on-cliffs layering |
 | **Slope Angle** | 10°–80° (default 35°; 45° is a 1:1 slope), shown when Slope Filter is not All Slopes |
+| **Subsurface Depth** | 0–16 blocks (default 3); maximum depth below surface allowed for conversion |
 | **Allow artificial surfaces** | Off by default; containers and block entities always protected |
 
 ### Height limits
@@ -284,9 +285,8 @@ Follows general height filtering.
 | Parameter | Range | Description |
 |-----------|-------|-------------|
 | Plant density | 10–100% | Spawn probability per area |
-| Cluster scale | Adjustable | Spatial clustering (different algorithms for trees vs flowers) |
-
-Config file **respectBiomes** defaults on but is not exposed in UI.
+| Cluster Size | 0–100% | Spatial clustering (different algorithms for trees vs flowers) |
+| Respect Biomes | On/Off | Default on; toggleable directly in the config sidebar |
 
 ### Height limits
 
@@ -392,8 +392,8 @@ Follows general height filtering; plants need valid ground.
 
 ### How to use
 
-1. Select **Two-Point Ramp** in the left config sidebar and tune width, edge blend, clearance, and surface material
-2. **First right-click** sets start point A (action bar confirms coordinates)
+1. Select **Two-Point Ramp** in the left config sidebar and tune width, edge blend, clearance, and surface material (or **middle-click** any block in-world to sample the road surface)
+2. **First right-click** sets start point A: a green anchor box and a **3D guide line** from A to your crosshair appear (turning red if > 128 blocks), and the bottom-left HUD displays live horizontal distance, `ΔY`, and grade `%`
 3. **Second right-click** sets end point B and builds the ramp
 4. **Sneak + right-click** anytime to clear the stored start point
 

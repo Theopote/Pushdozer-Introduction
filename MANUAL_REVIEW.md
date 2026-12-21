@@ -29,23 +29,24 @@
 
 | # | 模式 | 方法 | 对照结果 | 备注 |
 |---|------|------|----------|------|
-| 1 | 挖掘模式 | `layoutExcavate` | ✅ | 方块多选按钮 |
+| 1 | 挖掘模式 | `layoutExcavate` | ✅ | 方块多选按钮（显示已选数）；空态警示 + 一键选入常用地形 |
 | 2 | 铺设模式 | `layoutPlace` | ✅ | 自适应生物群系 / 指定方块并排单选；指定方块时显示图标+选块按钮 |
-| 3 | 平滑模式 | `layoutSmooth` | ✅ | 4 变体 2×2 单选；强度 10%–100%；提升/降低时滑条标签变为「抬升强度」「降低强度」 |
-| 4 | 表面粗糙 | `layoutSurfaceRoughen` | ✅ | 粗糙 0.10–2.00、基底平滑 0–1、自动噪声参数关时展开频率 0.01–0.15 / 持久性 **0.10–0.90** / 八度 1–6、重置按钮 |
-| 5 | 表层转换 | `layoutSurfaceConvert` | ✅ | 最多 5 种方块、分布模式、**坡度过滤**（全部/仅平缓/仅陡崖 + 10°–80° 阈值）、允许转换人工方块、添加/均匀分配 |
+| 3 | 平滑模式 | `layoutSmooth` | ✅ | 4 变体 2×2 单选；强度 10%–100%；提升/降低时显示「抬升强度/降低强度」+「边缘混合」0%–100%；重置按钮 |
+| 4 | 表面粗糙 | `layoutSurfaceRoughen` | ✅ | 粗糙 10%–200%、基底平滑 0%–100%、自动噪声参数、噪声种子重掷；关闭自动后展开频率（带波长）/ 持久性 10%–90%（0.1–0.9）/ 八度 1–6；重置按钮 |
+| 5 | 表层转换 | `layoutSurfaceConvert` | ✅ | 最多 5 种方块、分布模式、坡度过滤（+ 10°–80° 阈值）、地下转换深度（0–16 格）、允许转换人工方块、添加/均匀分配、重置按钮 |
 | 6 | 撒骨粉 | `layoutBoneMeal` | ✅ | 仅提示文字 |
-| 7 | 批量种植 | `layoutBatchPlant` | ✅ | 树木/花朵/草类/自定义；密度钳制 ≥10%；成片大小 0–100% |
-| 8 | 水岸材质过渡 | `layoutShoreline` | ✅ | 6 类型、宽度 1–10、自定义并排选方块/植物、植被密度、互斥标高上下复选框 |
+| 7 | 批量种植 | `layoutBatchPlant` | ✅ | 树木/花朵/草类/自定义；密度钳制 ≥10%；成片大小 0–100%；遵守生物群系规则开关；重置按钮 |
+| 8 | 水岸材质过渡 | `layoutShoreline` | ✅ | 6 类型、宽度 1–10、自定义并排选方块/植物、植被密度、互斥标高上下复选框、重置按钮 |
 | 9 | 注水/抽水 | `layoutFluidFill` | ✅ | 注水/抽水单选 + 水/岩浆单选 + 液面高度提示 |
-| 10 | 两点坡道 | `layoutRampPath` | ✅ | 宽度 1–25、边缘过渡 0–8、净空 0–12、自适应/指定方块（默认圆石）+ 操作提示 |
+| 10 | 两点坡道 | `layoutRampPath` | ✅ | 宽度 1–25、边缘过渡 0–8、净空 0–12、自适应/指定方块（默认圆石）、操作提示、重置按钮 |
 
 ## 客户端效率与服务端管理
 
 - 快捷键：`KeyBindings.java`（主手或副手持有推土机均生效）
 - 滚轮调参：`QuickScrollAdjuster.java`（`Ctrl+滚轮` ±1/`+Shift` ±3；`Alt+滚轮` ±1/`+Shift` ±5）
+- 取样滴管：`ClientEyedropper.java` + `ItemPickMixin.java`（中键吸取材质；`Shift+中键` 吸取自定义标高）
 - 连刷合并：`StrokeSessionController.java` + `UndoRedoManager.java`
-- 状态 HUD：`PushdozerHudOverlay.java`
+- 状态 HUD：`PushdozerHudOverlay.java`（含坡道实时 `L / ΔY / 纵坡%` 读数）与 `TargetBlockHighlightRenderer.java`（含坡道 A→B 3D 引导线）
 - 服务端配置与命令：`PushdozerServerConfig.java`（`config/pushdozer_server.json`）与 `/pushdozer reload`
 
 ## GitHub Pages 发布

@@ -23,6 +23,8 @@ All shortcuts (including `K`) work when the Pushdozer is in your main hand or of
 | `Ctrl+Y` | Redo |
 | **Right-click** | Execute / hold-drag stroke (main or offhand) |
 | **Sneak + Right-click** | Two-Point Ramp: clear start point |
+| **Middle-click** | Material eyedropper (Place / Ramp / Surface Convert / Excavate) |
+| **`Shift` + Middle-click** | Height eyedropper: set aimed block Y as Custom Height |
 
 ---
 

@@ -24,7 +24,7 @@ Defaults, system limits, in-game messages, and operation mechanics for Pushdozer
 | Plant Type | Trees, Biome Adaptive |
 | Plant Density | 30% |
 | Cluster Size | 5% |
-| Respect Biomes | On (config file; not exposed in UI) |
+| Respect Biomes | On (toggleable in Batch Plant sidebar) |
 | Shoreline Type | Adaptive |
 | Shoreline Width | 3 blocks |
 | Shoreline Vegetation | On, density 10% |
@@ -206,6 +206,8 @@ All shortcuts, scroll adjustments, and right-click execution work when Pushdozer
 | `Ctrl+Y` | Redo | Main or offhand |
 | **Right-click** | Execute current mode / hold-drag stroke | Main or offhand |
 | **Sneak + Right-click** | Two-Point Ramp: clear start point | Main or offhand |
+| **Middle-click** | Material eyedropper (Place / Ramp / Surface Convert / Excavate whitelist) | Main or offhand |
+| **`Shift` + Middle-click** | Height eyedropper: sample aimed block Y as Custom Height | Main or offhand |
 
 ## Admin Commands
 
